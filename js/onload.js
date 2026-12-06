@@ -1,13 +1,10 @@
 // document
-const inputs = document.querySelectorAll('input, textarea');
-
-inputs.forEach(input => {
-  input.addEventListener('focus', () => {
-    // Lock scroll position when the keyboard opens
-    window.scrollTo(0, 0);
-    document.body.scrollTop = 0;
-  });
-});
+// Prevent all touch-based scrolling on the document
+document.addEventListener('touchmove', function(event) {
+  if (event.cancelable) {
+    event.preventDefault();
+  }
+}, { passive: false });
 
 $(document).ready(function() {
 
