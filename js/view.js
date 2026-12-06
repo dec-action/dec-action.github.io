@@ -488,12 +488,7 @@ function createStartView() {
   div.id='game';
   var div2 = createCustomElement('form', 'form-signin mt-5');
   var div3 = createCustomElement('div', 'text-center');
-  var img = document.createElement('img');
-  img.classList.add('my-5');
-  img.src = 'img/icon.png';
-  img.width = '150';
-  img.height = '150';
-  div3.appendChild(img);
+ 
   div2.appendChild(div3);
   var h1 = createCustomElement('h2', 'h2 mb-5 font-weight-normal');
   h1.innerHTML = '攤位遊戲 Booths';
@@ -503,7 +498,8 @@ function createStartView() {
   input_name.placeholder = '你的名字 Your Name';
   var btn_start = createCustomElement('btn', 'btn btn-warning btn-block text-center align-self-center mt-3 mb-3 w-100');
   btn_start.innerHTML = '開始遊戲 Start Game';
-  btn_start.onclick = function() { createInputNameView(); };
+  btn_start.onclick = function() { createPlayer(); };
+  div2.appendChild(input_name);
   div2.appendChild(btn_start);
   div.appendChild(div2);
   content.appendChild(div);
