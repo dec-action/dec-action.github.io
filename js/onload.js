@@ -1,5 +1,13 @@
 // document
+const inputs = document.querySelectorAll('input, textarea');
 
+inputs.forEach(input => {
+  input.addEventListener('focus', () => {
+    // Lock scroll position when the keyboard opens
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+  });
+});
 
 $(document).ready(function() {
 
