@@ -16,16 +16,10 @@ function createCustomElement(ele, cssClassKey='') {
   return e;
 }
 
-function hideKeyboard() {
-  if (document.activeElement instanceof HTMLElement) {
-    document.activeElement.blur();
-  }
-}
-
 function createPlayer() {
   var name = document.getElementById('input_name');
   if (name.value) {
-    hideKeyboard();
+    inputModal.hide();
     gasCreatePlayer(name.value);
   }else{
     alert('請輸入你的名字\nPlease input your name');

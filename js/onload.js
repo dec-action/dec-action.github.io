@@ -1,13 +1,4 @@
 // document
-// Reset scroll position when an input is focused
-document.addEventListener('focusin', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-    setTimeout(() => {
-      window.scrollTo(0, 0);
-      document.body.scrollTop = 0;
-    }, 50);
-  }
-});
 
 $(document).ready(function() {
 
