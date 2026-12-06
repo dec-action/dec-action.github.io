@@ -484,9 +484,9 @@ function createInputNameView() {
 function createStartView() {
   initViews();
   setHeaderTitle('h2', '  ');
-  var div = createCustomElement('div', 'd-flex col flex-column align-items-center');
+  var div = createCustomElement('div', 'd-flex col flex-column align-items-center mt-5');
   div.id='game';
-  var div2 = createCustomElement('form', 'form-signin');
+  var div2 = createCustomElement('form', 'form-signin mt-5');
   var div3 = createCustomElement('div', 'text-center');
   var img = document.createElement('img');
   img.classList.add('my-5');
@@ -495,16 +495,15 @@ function createStartView() {
   img.height = '150';
   div3.appendChild(img);
   div2.appendChild(div3);
-  // var h1 = createCustomElement('h2', 'h2 mb-5 font-weight-normal');
-  // h1.innerHTML = '攤位遊戲 Booths';
-  // div3.appendChild(h1);
+  var h1 = createCustomElement('h2', 'h2 mb-5 font-weight-normal');
+  h1.innerHTML = '攤位遊戲 Booths';
+  div3.appendChild(h1);
   var input_name = createCustomElement('input', 'form-control text-center align-self-center');
   input_name.id = 'input_name';
   input_name.placeholder = '你的名字 Your Name';
   var btn_start = createCustomElement('btn', 'btn btn-warning btn-block text-center align-self-center mt-3 mb-3 w-100');
   btn_start.innerHTML = '開始遊戲 Start Game';
-  btn_start.onclick = function() { createPlayer(); };
-  div2.appendChild(input_name);
+  btn_start.onclick = function() { createInputNameView(); };
   div2.appendChild(btn_start);
   div.appendChild(div2);
   content.appendChild(div);
