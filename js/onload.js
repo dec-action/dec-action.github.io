@@ -2,10 +2,18 @@
 
 
 $(document).ready(function() {
-  // createMainView();
-  // createSavedView();
+
+  var pinfo = sessionStorage.getItem('pinfo');
+
+  if (pinfo !== null) {
+    gasRefresh();
+  }else{
+    createStartView();
+  }
   
-  gid = localStorage.getItem('gid');
+  /*
+  localStorage.clear();
+  gid = sessionStorage.getItem('gid');
   // login
   var access_token = '';
   // Parse query string to see if page request is coming from OAuth 2.0 server.
@@ -18,7 +26,7 @@ $(document).ready(function() {
   if (Object.keys(params).length > 0 && params['state'] && params['access_token']) {
     access_token = params['access_token'];
   }else{
-    access_token = localStorage.getItem('access_token');
+    access_token = sessionStorage.getItem('access_token');
   }
   if (access_token !== null) {
     on();
@@ -27,9 +35,10 @@ $(document).ready(function() {
       if (data !== null) {
         if (data.status=='0') {
           window.history.pushState({}, document.title, "?");
-          localStorage.setItem('userinfo', JSON.stringify(data.res));
-          localStorage.setItem('access_token', access_token);
+          sessionStorage.setItem('userinfo', JSON.stringify(data.res));
+          sessionStorage.setItem('access_token', access_token);
           createMainView();
+          console.log(JSON.stringify(data.res),0,2);
           off();
         }else{
           alert('已過期，請重新登入');
@@ -41,5 +50,5 @@ $(document).ready(function() {
     off();
     createGLoginView();
   }
-  
+  */
 });

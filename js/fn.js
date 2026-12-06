@@ -16,8 +16,17 @@ function createCustomElement(ele, cssClassKey='') {
   return e;
 }
 
+function createPlayer() {
+  var name = document.getElementById('input_name');
+  if (name.value) {
+    gasCreatePlayer(name.value);
+  }else{
+    alert('請輸入你的名字\nPlease input your name');
+  }
+}
+
 function logout() {
-  localStorage.clear();
+  sessionStorage.clear();
   window.location.replace(YOUR_REDIRECT_URI);
 }
 
@@ -40,7 +49,7 @@ function generateCryptoRandomState() {
 function oauth2SignIn() {
   // create random state value and store in local storage
   var state = generateCryptoRandomState();
-  localStorage.setItem('state', state);
+  sessionStorage.setItem('state', state);
   // Google's OAuth 2.0 endpoint for requesting an access token
   var oauth2Endpoint = 'https://accounts.google.com/o/oauth2/v2/auth';
   // Create element to open OAuth 2.0 endpoint in new window.
@@ -69,7 +78,19 @@ function oauth2SignIn() {
 
 function getUserInfo() {
   
-  var data = localStorage.getItem('userinfo');
+  var data = sessionStorage.getItem('userinfo');
+  if (data == null) {
+    return null;
+  }else{
+    var userinfo = JSON.parse(data);
+    return userinfo;    
+  }
+
+}
+
+function getPlayerInfo() {
+  
+  var data = sessionStorage.getItem('pinfo');
   if (data == null) {
     return null;
   }else{
@@ -88,9 +109,62 @@ function gasComMis(code) {
   $.getJSON(url, function(data) {
     if (data !== null) {
       if (data.status=='0') {
-        localStorage.setItem('userinfo', JSON.stringify(data.res));
+        sessionStorage.setItem('userinfo', JSON.stringify(data.res));
         createMainView();
         createSavedView();
+      }else{
+        createRegErrorView(data.error_msg);
+      }
+    }
+    off();
+  });
+}
+
+async function gasCreatePlayer(name) {
+  on();
+
+  const payload = {
+    action: 'createPlayer',
+    name: name
+  };
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (data !== null) {
+      if (data.status=='0') {
+        sessionStorage.setItem('pinfo', JSON.stringify(data.res));
+        createPlayBoardView();
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
+    off();
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
+}
+
+function gasRefresh() {
+  on();
+  confirmModal.hide();
+  var pinfo = getPlayerInfo();
+  var url = GAS_URL+'?action=refresh&pid='+pinfo.pid;
+  $.getJSON(url, function(data) {
+    if (data !== null) {
+      if (data.status=='0') {
+        sessionStorage.setItem('pinfo', JSON.stringify(data.res));
+        createPlayBoardView();
+        if (data.res.completed.length==6 && !data.res.redeemGift) {
+          createRedeemGiftView();
+        }
       }else{
         createRegErrorView(data.error_msg);
       }
