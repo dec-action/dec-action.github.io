@@ -1,10 +1,13 @@
 // document
-// Prevent all touch-based scrolling on the document
-document.addEventListener('touchmove', function(event) {
-  if (event.cancelable) {
-    event.preventDefault();
+// Reset scroll position when an input is focused
+document.addEventListener('focusin', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0;
+    }, 50);
   }
-}, { passive: false });
+});
 
 $(document).ready(function() {
 
