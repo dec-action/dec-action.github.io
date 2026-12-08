@@ -527,7 +527,6 @@ function createStartView() {
   html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return createPlayer();">出發 GO</button>';
   html += '</div>';
   div3.innerHTML = html;
-  // div.appendChild(div2);
   content.appendChild(div);
 }
 
@@ -665,16 +664,24 @@ function createHelperBoardView() {
 
 
 function createHelperView() {
+
   initViews();
+  setHeaderTitle('h2', '  ');
+  var div = createCustomElement('div', 'd-flex flex-column align-items-center mt-5');
+  div.id='game';
+  var div3 = createCustomElement('div', 'text-center col-8');
+ 
+  div.appendChild(div3);
 
-    var body = '<div class="container col-11 mt-3 mb-3">';
-
-    body += '<input class="form-control text-center align-self-center" type="password" id="input_pw" placeholder="全體密碼 common passcode">';
-
-    body += '</div>';
-
-    var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" id="cancelOrderBtn" class="btn btn-warning mx-5 px-5 text-center" onclick="return attempt();">OK</button></div>';
-    showConfirmModal('工作人員 Helper',body,footer);
+  var html = '';
+  html += '<img class="img-fluid mt-1 mb-1" src="img/img01.png" class="d-block w-10" alt="">';
+  html += '<h2 class="font-weight-normal">攤位遊戲 Game Booths</h2>';
+  html += '<div class="input-group col-11 mt-5">';
+  html += '  <input class="form-control align-self-center" type="password" id="input_pw" placeholder="全體密碼">';
+  html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return attempt();">GO</button>';
+  html += '</div>';
+  div3.innerHTML = html;
+  content.appendChild(div);
 
 }
 
