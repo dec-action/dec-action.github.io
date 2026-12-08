@@ -168,7 +168,7 @@ function getNavHtml_helper() {
   html += '  <div class="container-fluid mx-4 my-1">';
   html += '    <a class="navbar-brand" href="#"  onclick="createPlayBoardView()">';
   html += '      <img src="img/icon.png" width="36" height="36" alt="">  ';
-  html += '<span class="mx-2">攤位遊戲（工作人員）</span>';
+  html += '<span class="mx-2">攤位遊戲 <small><small><small><span class="badge text-bg-warning">工作人員</span></small></small></small></span>';
   html += '    </a>';
   if (userinfo) {
     html += '      <button class="btn btn-light text-warning"><i class="fa-solid fa-user-tag" style="font-size:28px;" onclick="return createLogoutView();"></i></button>';
@@ -675,7 +675,7 @@ function createHelperView() {
 
   var html = '';
   html += '<img class="img-fluid mt-1 mb-1" src="img/img01.png" class="d-block w-10" alt="">';
-  html += '<h2 class="font-weight-normal">攤位遊戲 Game Booths</h2>';
+  html += '<h2 class="font-weight-normal">攤位遊戲 <small><small><small><small><small><span class="badge text-bg-warning">工作人員</span></small></small></small></small></small></h2>';
   html += '<div class="input-group col-11 mt-5">';
   html += '  <input class="form-control align-self-center" type="password" id="input_pw" placeholder="全體密碼">';
   html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return attempt();">GO</button>';

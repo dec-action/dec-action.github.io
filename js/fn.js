@@ -44,7 +44,7 @@ function logout() {
   var userinfo = getUserInfo();
   var cinfo = getCommonInfo();
   sessionStorage.clear();
-  window.location.replace(userinfo || cinfo ? YOUR_REDIRECT_URI : PLAYER_REDIRECT_URI);
+  window.location.replace(userinfo || cinfo ? C_REDIRECT_URI : YOUR_REDIRECT_URI);
 }
 
 function timer(min, sec) {
@@ -353,10 +353,10 @@ function gasCommon(code) {
         sessionStorage.setItem('cinfo', JSON.stringify(res));
         console.log(JSON.stringify(res,0,2));
         createHelperBoardView();
-        off();
       }else{
         createErrorView(data.error_msg);
       }
     }
+    off();
   });
 }
