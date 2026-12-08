@@ -588,7 +588,8 @@ function createTimeToolkitView() {
   var title = '<span id="ttooltitle">計時工具</span>';
   var body = '<div class="container col-10">';
 
-  body += '<div id="input_stopwatch">';
+  // timer
+  body += '<div id="input_timer">';
   body += '<div class="input-group text-center mt-5">';
   body += '  <select class="form-select" id="min">';
   min_list.forEach(min => {
@@ -601,15 +602,16 @@ function createTimeToolkitView() {
       body += '    <option value='+`${sec}`+'>'+`${sec}`+'</option>';
   });
   body += '  </select>';
-  body += '  <button class="btn btn-warning text-light" type="button" onclick="createTimerView()"><i class="fa-solid fa-stopwatch" style="font-size:24px;"></i></button>';
+  body += '  <button class="btn btn-warning text-light" type="button" onclick="createTimerView()"><i class="fa-solid fa-stopwatch-20" style="font-size:24px;"></i></button>';
   body += '</div>';
 
-  body += '<div id="input_timer">';
+  // stopwatch
+  body += '<div id="input_stopwatch">';
   body += '<div class="input-group text-center my-5">';
   body += '  <input type="number" id="min" class="form-control" placeholder="min" aria-label="min" max="59" min="0" step="1" inputmode="numeric" value=00 disabled text-center>';
   body += '  <span class="input-group-text">:</span>';
   body += '  <input type="number" id="sec" class="form-control" placeholder="sec" aria-label="sec" max="59" min="0" step="1" inputmode="numeric" value=00 disabled text-center>';
-  body += '  <button class="btn btn-warning text-light" type="button" onclick="createStopwatchView()"><i class="fa-solid fa-alarm-clock" style="font-size:24px;"></i></button>';
+  body += '  <button class="btn btn-warning text-light" type="button" onclick="createStopwatchView()"><i class="fa-solid fa-stopwatch" style="font-size:24px;"></i></button>';
   body += '</div>';
   body += '</div>';
   body += '</div>';
