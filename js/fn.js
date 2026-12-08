@@ -26,9 +26,162 @@ function createPlayer() {
   }
 }
 
+function attempt() {
+  var input_pw = document.getElementById('input_pw');
+  if (input_pw.value) {
+    confirmModal.hide();
+    gasCommon(input_pw.value);
+  }else{
+    alert('請輸入全體密碼\nPlease input common passcode');
+  }
+}
+
+function closeTimer() {
+  confirmModal.hide();
+}
+
 function logout() {
   sessionStorage.clear();
   window.location.replace(YOUR_REDIRECT_URI);
+}
+
+function timer(min, sec) {
+    const init_secs = min*60+sec; // Set starting time in seconds
+
+    let timeRemaining = init_secs;
+    let timerInterval = null;
+
+    // DOM Elements
+    const display = document.getElementById('display');
+    const progressBar = document.getElementById('progressBar');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Format seconds into MM:SS
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // Update UI text and progress bar
+    function updateDisplay() {
+      display.textContent = formatTime(timeRemaining);
+      const percentage = (timeRemaining / init_secs) * 100;
+      progressBar.style.width = `${percentage}%`;
+    }
+
+    // Start or Resume the timer
+    function startTimer() {
+      if (timerInterval !== null) return; // Prevent duplicate intervals
+
+      startBtn.disabled = true;
+      pauseBtn.disabled = false;
+
+      timerInterval = setInterval(() => {
+        if (timeRemaining > 0) {
+          timeRemaining--;
+          updateDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          pauseBtn.disabled = true;
+        }
+      }, 1000);
+    }
+
+    // Pause the timer
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      startBtn.disabled = false;
+      // startBtn.textContent = 'Resume';
+      pauseBtn.disabled = true;
+    }
+
+    // Reset the timer
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timeRemaining = init_secs;
+      updateDisplay();
+
+      startBtn.disabled = false;
+      // startBtn.textContent = 'Start';
+      pauseBtn.disabled = true;
+    }
+
+    // Event Listeners
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
+}
+
+function stopwatch() {
+      let startTime = 0;
+    let elapsedMs = 0;
+    let timerInterval = null;
+
+    const hmsDisplay = document.getElementById('hmsDisplay');
+    const csDisplay = document.getElementById('csDisplay');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function updateDisplay() {
+      const totalSeconds = Math.floor(elapsedMs / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      const centiseconds = Math.floor((elapsedMs % 1000) / 10);
+
+      hmsDisplay.textContent = [hours, minutes, seconds]
+        .map(unit => String(unit).padStart(2, '0'))
+        .join(':');
+
+      csDisplay.textContent = `.${String(centiseconds).padStart(2, '0')}`;
+    }
+
+    // Start or Resume
+    function startTimer() {
+      if (timerInterval !== null) return;
+
+      startTime = Date.now() - elapsedMs;
+      startBtn.disabled = true;
+      pauseBtn.disabled = false;
+
+      timerInterval = setInterval(() => {
+        elapsedMs = Date.now() - startTime;
+        updateDisplay();
+      }, 10);
+    }
+
+    // Pause
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      startBtn.disabled = false;
+      // startBtn.textContent = 'Resume';
+      pauseBtn.disabled = true;
+    }
+
+    // Reset
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      elapsedMs = 0;
+      updateDisplay();
+
+      startBtn.disabled = false;
+      // startBtn.textContent = 'Start';
+      pauseBtn.disabled = true;
+    }
+
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
 }
 
 // Function to generate a random state value
@@ -95,8 +248,20 @@ function getPlayerInfo() {
   if (data == null) {
     return null;
   }else{
-    var userinfo = JSON.parse(data);
-    return userinfo;    
+    var pinfo = JSON.parse(data);
+    return pinfo;    
+  }
+
+}
+
+function getCommonInfo() {
+  
+  var data = sessionStorage.getItem('cinfo');
+  if (data == null) {
+    return null;
+  }else{
+    var cinfo = JSON.parse(data);
+    return cinfo;    
   }
 
 }
@@ -167,9 +332,29 @@ function gasRefresh() {
           createRedeemGiftView();
         }
       }else{
-        createRegErrorView(data.error_msg);
+        createErrorView(data.error_msg);
       }
     }
     off();
+  });
+}
+
+function gasCommon(code) {
+  on();
+  confirmModal.hide();
+  var url = GAS_URL+'?action=common&code='+code;
+  $.getJSON(url, function(data) {
+    if (data !== null) {
+      if (data.status=='0') {
+        var res = data.res;
+        res.code = code;
+        sessionStorage.setItem('cinfo', JSON.stringify(res));
+        console.log(JSON.stringify(res,0,2));
+        createHelperBoardView();
+        off();
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
   });
 }

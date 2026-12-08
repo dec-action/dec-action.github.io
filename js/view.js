@@ -148,9 +148,8 @@ function getFooterHtml_player() {
   html += '  <div class="container-fluid mx-4 my-1">';
   html += '    <div class="container navbar-brand col-12">';
   html += '    <div class="row">';
-  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createPlayBoardView();"><i class="fa-solid fa-gift" style="font-size:28px;"></i></button></div>';
-  // html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createRankingView();"><i class="fa-solid fa-ranking-star" style="font-size:28px;"></i></button></div>';
-  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createEndGameView();"><i class="fa-solid fa-arrow-right-from-bracket" style="font-size:28px;"></i></button></div>';
+  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createPlayBoardView();"><i class="fa-regular fa-house" style="font-size:28px;"></i></button></div>';
+  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createLogoutView_player();"><i class="fa-solid fa-arrow-right-from-bracket" style="font-size:28px;"></i></button></div>';
   html += '    </div>';
   html += '    </div>';
 
@@ -160,7 +159,46 @@ function getFooterHtml_player() {
 
 }
 
-function createEndGameView() {
+
+
+function getNavHtml_helper() {
+  var userinfo = getUserInfo()
+  var html = '';
+  html += '<nav class="navbar navbar-light" style="background-color: #FCF9F4;">';
+  html += '  <div class="container-fluid mx-4 my-1">';
+  html += '    <a class="navbar-brand" href="#"  onclick="createPlayBoardView()">';
+  html += '      <img src="img/icon.png" width="36" height="36" alt="">  ';
+  html += '<span class="mx-2">攤位遊戲（工作人員）</span>';
+  html += '    </a>';
+  if (userinfo) {
+    html += '      <button class="btn btn-light text-warning"><i class="fa-solid fa-user-tag" style="font-size:28px;" onclick="return createLogoutView();"></i></button>';
+  }else{
+    html += '      <button class="btn btn-light text-secondary"><i class="fa-solid fa-user-clock" style="font-size:28px;" onclick="return oauth2SignIn();"></i></button>';
+  }
+  html += '    </div>';
+  html += '  </div>';
+  html += '</nav>';
+  return html;
+}
+
+function getFooterHtml_helper() {
+  var html = '';
+  html += '<nav class="navbar navbar-expand-lg bg-body-tertiary">';
+  html += '  <div class="container-fluid mx-4 my-1">';
+  html += '    <div class="container navbar-brand col-12">';
+  html += '    <div class="row">';
+  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createHelperBoardView();"><i class="fa-regular fa-house" style="font-size:28px;"></i></button></div>';
+  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createLogoutView_helper();"><i class="fa-solid fa-arrow-right-from-bracket" style="font-size:28px;"></i></button></div>';
+  html += '    </div>';
+  html += '    </div>';
+
+  html += '  </div>';
+  html += '</nav>';
+  return html;
+
+}
+
+function createLogoutView_player() {
 
   initViews();
   header.innerHTML = getNavHtml_player();
@@ -169,7 +207,6 @@ function createEndGameView() {
   var div = createCustomElement('div', 'container col_11');
   content.appendChild(div);
   div.id = 'logoutPage';
-  // div.innerHTML = '<div class="d-flex col flex-column align-items-center mt-5 mb-5"><div id="qrcode"></div></div>';
 
   var html = '<div class="container col-11 mt-5">';
   html += '<div class="d-flex col flex-column align-items-center">';
@@ -179,25 +216,20 @@ function createEndGameView() {
   div.innerHTML = html;
 }
 
-function createLogoutView() {
 
-  // var userinfo = getUserInfo();
+function createLogoutView_helper() {
+
   initViews();
-  // if (userinfo.name == null){
-  //   setHeaderTitle('h2', 'Invalid User');
-  //   return;
-  // }
-  header.innerHTML = getNavHtml();
-  footer.innerHTML = getFooterHtml();
+  header.innerHTML = getNavHtml_helper();
+  footer.innerHTML = getFooterHtml_helper();
 
   var div = createCustomElement('div', 'container col_11');
   content.appendChild(div);
   div.id = 'logoutPage';
-  // div.innerHTML = '<div class="d-flex col flex-column align-items-center mt-5 mb-5"><div id="qrcode"></div></div>';
 
   var html = '<div class="container col-11 mt-5">';
   html += '<div class="d-flex col flex-column align-items-center">';
-  html += '<button type="button" class="btn btn-danger col-12 col-lg-4" onclick="return logout();">登出</button>';
+  html += '<button type="button" class="btn btn-danger col-12 col-lg-4" onclick="return logout();">退出 Quit</button>';
   html += '</div>';
   html += '</div>';
   div.innerHTML = html;
@@ -390,7 +422,7 @@ function createRedeemGiftView() {
 
   var pinfo = getPlayerInfo();
   var body = '';
-  body = '<div class="d-flex justify-content-center" style="height: 120px;">';
+  body = '<div class="d-flex justify-content-center mt-3" style="height: 120px;">';
   body += '<div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">';
   body += '  <img src="img/ico_compliment.svg" class="w-50 h-50 object-fit-contain" alt="Icon">';
   body += '</div>';
@@ -398,11 +430,11 @@ function createRedeemGiftView() {
   body += '<div class="text-center">';
   body += '<br>';
   body += '請來領取你的禮物<br>Please come pick up your gift';
-    body += '<div class="d-flex col flex-column align-items-center mt-4 mb-5"><div id="qrcode"></div></div>';
+    body += '<div class="d-flex col flex-column align-items-center mt-4 mb-4"><div id="qrcode"></div></div>';
   body += '</div>';
 
   var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" id="cancelOrderBtn" class="btn btn-warning mx-5 px-5 text-center" onclick="return gasRefresh();">OK</button></div>';
-  showConfirmModal('勁啊 Well Done!',body,footer);
+  showConfirmModal('多謝 Thank you',body,footer);
   var qrcode = new QRCode("qrcode",{"text": window.btoa('act=gift&c='+pinfo.pid), "width":200, "height":200});
 }
 
@@ -419,7 +451,7 @@ function createStampQRView() {
   body += '</ul>';
   body += '</div>';
 
-  var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" id="cancelOrderBtn" class="btn btn-warning mx-5 px-5 text-center" onclick="return gasRefresh();">OK</button></div>';
+  var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" id="stampBtn" class="btn btn-warning mx-5 px-5 text-center" onclick="return gasRefresh();">OK</button></div>';
   showConfirmModal('收集印花 Collect Stamp',body,footer);
   var qrcode = new QRCode("qrcode",{"text": window.btoa('act=collect&c='+pinfo.pid), "width":200, "height":200});
 }
@@ -445,64 +477,205 @@ function createPlayBoardView() {
   html += '<li class="list-group-item d-flex justify-content-between align-items-center ">';
   html += '<div class="container col-12 text-center mt-2 mb-2 px-1 py-2">';
 
-  for (var i = 1; i <= 6; i++) {
-    var bid = 'b0'+i;
+    console.log(JSON.stringify(pinfo,0,2));
+  if (pinfo && pinfo.booths) {
 
-    if (pinfo.completed.includes(bid)) {
-      html += '<img src="img/completed.png" class="rounded mx-2 my-2" width="75" height="75">';
-    }else{
-      html += '<img src="img/incomplete.png" class="rounded mx-2 my-2" width="75" height="75">';
-    }
-    
+
+    Object.keys(pinfo.booths).forEach(key => {
+      if (pinfo.completed.includes(key)) {
+        html += '<img src="img/completed.png" class="rounded mx-2 my-2" width="75" height="75">';
+      }else{
+        html += '<img src="img/incomplete.png" class="rounded mx-2 my-2" width="75" height="75">';
+      }
+    });
+
+  }else{
+    html += '<span>沒有服務 No Services</span>';
   }
+
   html += '</div>';
   html += '</li>';
   html += '</ul>';
 
-  html += '<div class="text-center">';
-  if (pinfo.completed.length<6) {
-    html += '<button type="button" class="btn btn-warning btn-lg text-white" onclick="createStampQRView()"><i class="fa-solid fa-stamp" style="font-size:28px;"></i></button>';
+
+  if (pinfo && pinfo.booths) {
+    html += '<div class="text-center">';
+    if (pinfo.completed.length<6) {
+      html += '<button type="button" class="btn btn-warning btn-lg text-white" onclick="createStampQRView()"><i class="fa-solid fa-stamp" style="font-size:28px;"></i></button>';
+    }
+    html += '</div>';
   }
-  html += '</div>';
 
   html += '</div>';
   div.innerHTML = html;
 }
 
-function createInputNameView() {
-
-  var body = '<div class="container col-11 mt-3 mb-3">';
-
-  body += '<input class="form-control text-center align-self-center" id="input_name" placeholder="你的名字 Your Name">';
-
-  body += '</div>';
-
-  var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" id="cancelOrderBtn" class="btn btn-warning mx-5 px-5 text-center" onclick="return createPlayer();">OK</button></div>';
-  showInputModal('開始遊戲 Start Game',body,footer);
-}
-
 function createStartView() {
   initViews();
   setHeaderTitle('h2', '  ');
-  var div = createCustomElement('div', 'd-flex col flex-column align-items-center mt-5');
+  var div = createCustomElement('div', 'd-flex flex-column align-items-center mt-5');
   div.id='game';
-  var div2 = createCustomElement('form', 'form-signin mt-5');
-  var div3 = createCustomElement('div', 'text-center');
+  var div3 = createCustomElement('div', 'text-center col-8');
  
-  div2.appendChild(div3);
-  var h1 = createCustomElement('h2', 'h2 mb-5 font-weight-normal');
-  h1.innerHTML = '攤位遊戲 Booths';
-  div3.appendChild(h1);
-  var input_name = createCustomElement('input', 'form-control text-center align-self-center');
-  input_name.id = 'input_name';
-  input_name.placeholder = '你的名字 Your Name';
-  var btn_start = createCustomElement('btn', 'btn btn-warning btn-block text-center align-self-center mt-3 mb-3 w-100');
-  btn_start.innerHTML = '開始遊戲 Start Game';
-  btn_start.onclick = function() { createPlayer(); };
-  div2.appendChild(input_name);
-  div2.appendChild(btn_start);
-  div.appendChild(div2);
+  div.appendChild(div3);
+
+  var html = '';
+  html += '<img class="img-fluid mt-1 mb-1" src="img/img01.png" class="d-block w-10" alt="">';
+  html += '<h2 class="font-weight-normal">攤位遊戲 Game Booths</h2>';
+  html += '<div class="input-group col-11 mt-5">';
+  html += '  <input type="text" class="form-control" placeholder="你的名字 Your Name" aria-label="你的名字 Your Name" aria-describedby="button-addon2" id="input_name">';
+  html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return createPlayer();">出發 GO</button>';
+  html += '</div>';
+  div3.innerHTML = html;
+  // div.appendChild(div2);
   content.appendChild(div);
+}
+
+function createTimerView() {
+  document.getElementById('ttooltitle').innerHTML = '倒數計時';
+
+  var input_timer = document.getElementById('input_timer');
+  var input_stopwatch = document.getElementById('input_stopwatch');
+  var div_timer = document.getElementById('timer');
+  var min = parseInt(document.getElementById('min').value, 10);
+  var sec = parseInt(document.getElementById('sec').value, 10);
+  if (min*60+sec >0 && min < 60 && sec < 60 && min >= 0 && sec >= 0) {
+    var body = '';
+    body += '    <div class="alert alert-warning">';
+    body += '      <h1 id="display" class="display-3 fw-bold font-monospace my-3 text-center">'+(min<10?'0':'')+min+':'+(sec<10?'0':'')+sec+'</h1>';
+    body += '      <div class="progress mb-4" style="height: 10px;">';
+    body += '        <div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div>';
+    body += '      </div>';
+    body += '      <div class="d-flex justify-content-center gap-2">';
+    body += '        <button id="startBtn" class="btn btn-warning px-4"><i class="fa-solid fa-play"></i></button>';
+    body += '        <button id="pauseBtn" class="btn btn-warning px-4" disabled><i class="fa-solid fa-pause"></i></button>';
+    body += '        <button id="resetBtn" class="btn btn-warning px-4"><i class="fa-solid fa-arrows-rotate"></i></button>';
+    body += '      </div>';
+    body += '    </div>';
+    input_stopwatch.innerHTML = '';
+    input_timer.innerHTML = '';
+    div_timer.innerHTML = body;
+    timer(min,sec);
+  }else{
+    alert('請輸入有效的時間');
+  }
+}
+
+function createStopwatchView() {
+
+  document.getElementById('ttooltitle').innerHTML = '計時器';
+
+  var input_timer = document.getElementById('input_timer');
+  var input_stopwatch = document.getElementById('input_stopwatch');
+  var div_stopwatch = document.getElementById('stopwatch');
+  var body = '';
+  body += '    <div class="alert alert-warning">';
+  body += '      <h1 class="display-4 fw-bold font-monospace my-4 text-center">';
+  body += '        <span id="hmsDisplay">00:00:00</span><span id="csDisplay" class="fs-3 text-muted">.00</span>';
+  body += '      </h1>';
+  body += '      <div class="d-flex justify-content-center gap-2">';
+  body += '        <button id="startBtn" class="btn btn-warning px-4"><i class="fa-solid fa-play"></i></button>';
+  body += '        <button id="pauseBtn" class="btn btn-warning px-4" disabled><i class="fa-solid fa-pause"></i></button>';
+  body += '        <button id="resetBtn" class="btn btn-warning px-4"><i class="fa-solid fa-arrows-rotate"></i></button>';
+  body += '      </div>';
+  body += '    </div>';
+  input_stopwatch.innerHTML = '';
+  input_timer.innerHTML = '';
+  div_stopwatch.innerHTML = body;
+  stopwatch();
+}
+
+function createTimeToolkitView() {
+  var title = '<span id="ttooltitle">計時工具</span>';
+  var body = '<div class="container col-10">';
+
+  body += '<div id="input_stopwatch">';
+  body += '<div class="input-group text-center mt-5">';
+  body += '  <input type="number" id="min" class="form-control" placeholder="min" aria-label="min" min="0" step="1" inputmode="numeric" value=1 required>';
+  body += '  <span class="input-group-text">:</span>';
+  body += '  <input type="number" id="sec" class="form-control" placeholder="sec" aria-label="sec" min="0" step="1" inputmode="numeric" value=0 required >';
+  body += '  <button class="btn btn-warning text-light" type="button" onclick="createTimerView()"><i class="fa-solid fa-stopwatch" style="font-size:24px;"></i></button>';
+  body += '</div>';
+
+  body += '<div id="input_timer">';
+  body += '<div class="input-group text-center my-5">';
+  body += '  <input type="number" id="min" class="form-control" placeholder="min" aria-label="min" max="59" min="0" step="1" inputmode="numeric" value=00 disabled text-center>';
+  body += '  <span class="input-group-text">:</span>';
+  body += '  <input type="number" id="sec" class="form-control" placeholder="sec" aria-label="sec" max="59" min="0" step="1" inputmode="numeric" value=00 disabled text-center>';
+  body += '  <button class="btn btn-warning text-light" type="button" onclick="createStopwatchView()"><i class="fa-solid fa-alarm-clock" style="font-size:24px;"></i></button>';
+  body += '</div>';
+  body += '</div>';
+  body += '</div>';
+
+  body += '</div>';
+
+  body += '<div id="stopwatch"></div>';
+  body += '<div id="timer"></div>';
+
+  showInputModal(title,body,'');
+
+}
+
+
+function createHelperBoardView() {
+  var cinfo = getCommonInfo();
+
+  initViews();
+
+  header.innerHTML = getNavHtml_helper();
+  footer.innerHTML = getFooterHtml_helper();
+
+  var div = createCustomElement('div', 'container col_11');
+  content.appendChild(div);
+  div.id = 'mainPage';
+  var html = '';
+
+    html += '<div class="container col-11 text-center mt-3 px-1">';
+
+    html += '<button class="btn btn-light bg-white text-warning mx-2" style="height:80px;width:150px;"><h1><i class="fa-solid fa-user-group"></i> '+cinfo.numOfPlayers+'</h1></button>';
+
+    html += '<button class="btn btn-light bg-white text-warning mx-2" style="height:80px;width:150px;"><h1><i class="fa-solid fa-award"></i> '+cinfo.gift.length+'</h1></button>';
+  // html += '</div>';
+    html += '<br>';
+
+  if (cinfo && cinfo.booths) {
+
+    html += '<div class="text-center mb-2 px-1 py-2">';
+    Object.keys(cinfo.booths).forEach(key => {
+      
+        html += '<button class="btn btn-light bg-white text-muted mx-1 my-1" style="height:80px;width:100px;">'+cinfo.booths[key].name+'<br><h3>'+cinfo.booths[key].count+'</h3></button>';
+    });
+    html += '</div>';
+  }else{
+    html += '<span>沒有服務 No Services</span>';
+  }
+
+  html += '<br>';
+  html += '<div class="col-12 d-flex flex-column align-items-center">';
+  html += '<div class="col-11">';
+  html += '<button type="button" class="btn btn-warning text-white mx-2 col-3" style="height:70px" onclick="createTimeToolkitView()"><i class="fa-solid fa-stopwatch" style="font-size:36px;"></i></button>';
+  html += '<button type="button" class="btn btn-warning text-white mx-2 col-5" style="height:70px" onclick="createStampQRView()" disabled><i class="fa-solid fa-stamp" style="font-size:28;"></i><br>問答遊戲</button>';
+  html += '</div>';
+  html += '</div>';
+
+
+  html += '</div>';
+  div.innerHTML = html;
+}
+
+
+function createHelperView() {
+  initViews();
+
+    var body = '<div class="container col-11 mt-3 mb-3">';
+
+    body += '<input class="form-control text-center align-self-center" type="password" id="input_pw" placeholder="全體密碼 common passcode">';
+
+    body += '</div>';
+
+    var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" id="cancelOrderBtn" class="btn btn-warning mx-5 px-5 text-center" onclick="return attempt();">OK</button></div>';
+    showConfirmModal('工作人員 Helper',body,footer);
+
 }
 
 function createGLoginView() {
