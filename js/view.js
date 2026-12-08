@@ -166,7 +166,7 @@ function getNavHtml_helper() {
   var html = '';
   html += '<nav class="navbar navbar-light" style="background-color: #FCF9F4;">';
   html += '  <div class="container-fluid mx-4 my-1">';
-  html += '    <a class="navbar-brand" href="#"  onclick="createPlayBoardView()">';
+  html += '    <a class="navbar-brand" href="#"  onclick="createHelperBoardView()">';
   html += '      <img src="img/icon.png" width="36" height="36" alt="">  ';
   html += '<span class="mx-2">攤位遊戲 <small><small><small><span class="badge text-bg-warning">工作人員</span></small></small></small></span>';
   html += '    </a>';
