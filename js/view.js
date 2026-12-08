@@ -590,9 +590,17 @@ function createTimeToolkitView() {
 
   body += '<div id="input_stopwatch">';
   body += '<div class="input-group text-center mt-5">';
-  body += '  <input type="number" id="min" class="form-control" placeholder="min" aria-label="min" min="0" step="1" inputmode="numeric" value=1 required>';
+  body += '  <select class="form-select" id="min">';
+  min_list.forEach(min => {
+      body += '    <option value='+`${min}`+'>'+`${min}`+'</option>';
+  });
+  body += '  </select>';
   body += '  <span class="input-group-text">:</span>';
-  body += '  <input type="number" id="sec" class="form-control" placeholder="sec" aria-label="sec" min="0" step="1" inputmode="numeric" value=0 required >';
+  body += '  <select class="form-select" id="sec">';
+  sec_list.forEach(sec => {
+      body += '    <option value='+`${sec}`+'>'+`${sec}`+'</option>';
+  });
+  body += '  </select>';
   body += '  <button class="btn btn-warning text-light" type="button" onclick="createTimerView()"><i class="fa-solid fa-stopwatch" style="font-size:24px;"></i></button>';
   body += '</div>';
 

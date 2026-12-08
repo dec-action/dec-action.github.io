@@ -17,16 +17,5 @@ var cheerUpMsg=[
   ['ico_compliment.svg', '稱讚 Compliment', '真棒！您做得很好！<br>You’re amazing. You’re doing great!']
 ];
 
-var m_desc = [
-  '<strong>Practice the Words of Mother&#39;s Love at the Workplace <span class="text-success">5 Times</span></strong><hr><strong>Join <span class="text-success">5</span> Morning Prayer Meetings</strong>',
-
-  '<strong><span class="text-success">300</span> Simple Preaching</strong><p>My Memo (1/N)</p><hr><strong>Join<span class="text-success"> 5 </span>Church Preaching Meetings</strong>',
-
-  '<strong>Give <span class="text-success"> 3 </span><em>Feed My Sheep</em> Presentations to Coworkers</strong><hr><strong><span class="text-success">1 </span>ASEZ WAO Introduction at Workplace</strong>',
-
-  '<strong><span class="text-success">10 </span>Valid Preaching</strong><p>My Memo (1/N)</p>',
-
-  '<strong><span class="text-success">1 </span>Baptism</strong><p>My Memo (1/N)</p>',
-
-  '<strong><span class="text-success">1 </span>Attendance</strong><p>My Memo (1/N)</p>',
-];
+var min_list = ['00','01','02','03','04','05','06','07','08','09','10'];
+var sec_list = ['00','10','20','30','40','50'];
