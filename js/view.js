@@ -546,9 +546,9 @@ function createTimerView() {
     body += '        <div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div>';
     body += '      </div>';
     body += '      <div class="d-flex justify-content-center gap-2">';
-    body += '        <button id="startBtn" class="btn btn-warning px-4"><i class="fa-solid fa-play"></i></button>';
-    body += '        <button id="pauseBtn" class="btn btn-warning px-4" disabled><i class="fa-solid fa-pause"></i></button>';
-    body += '        <button id="resetBtn" class="btn btn-warning px-4"><i class="fa-solid fa-arrows-rotate"></i></button>';
+  body += '        <button id="resetBtn" class="btn btn-warning px-4"><i class="fa-solid fa-arrows-rotate"></i></button>';
+  body += '        <button id="pauseBtn" class="btn btn-warning px-4" disabled><i class="fa-solid fa-pause"></i></button>';
+  body += '        <button id="startBtn" class="btn btn-warning px-4"><i class="fa-solid fa-play"></i></button>';
     body += '      </div>';
     body += '    </div>';
     input_stopwatch.innerHTML = '';
@@ -573,9 +573,9 @@ function createStopwatchView() {
   body += '        <span id="hmsDisplay">00:00:00</span><span id="csDisplay" class="fs-3 text-muted">.00</span>';
   body += '      </h1>';
   body += '      <div class="d-flex justify-content-center gap-2">';
-  body += '        <button id="startBtn" class="btn btn-warning px-4"><i class="fa-solid fa-play"></i></button>';
-  body += '        <button id="pauseBtn" class="btn btn-warning px-4" disabled><i class="fa-solid fa-pause"></i></button>';
   body += '        <button id="resetBtn" class="btn btn-warning px-4"><i class="fa-solid fa-arrows-rotate"></i></button>';
+  body += '        <button id="pauseBtn" class="btn btn-warning px-4" disabled><i class="fa-solid fa-pause"></i></button>';
+  body += '        <button id="startBtn" class="btn btn-warning px-4"><i class="fa-solid fa-play"></i></button>';
   body += '      </div>';
   body += '    </div>';
   input_stopwatch.innerHTML = '';
