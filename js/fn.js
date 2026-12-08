@@ -41,8 +41,10 @@ function closeTimer() {
 }
 
 function logout() {
+  var userinfo = getUserInfo();
+  var cinfo = getCommonInfo();
   sessionStorage.clear();
-  window.location.replace(YOUR_REDIRECT_URI);
+  window.location.replace(userinfo || cinfo ? YOUR_REDIRECT_URI : PLAYER_REDIRECT_URI);
 }
 
 function timer(min, sec) {
