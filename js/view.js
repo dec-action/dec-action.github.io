@@ -128,10 +128,10 @@ function getFooterHtml() {
 function getNavHtml_player() {
   var pinfo = getPlayerInfo();
   var html = '';
-  html += '<nav class="navbar navbar-light" style="background-color: #FCF9F4;">';
-  html += '  <div class="container-fluid mx-4 my-1">';
+  html += '<nav class="navbar navbar-light mt-3" style="background-color: #FCF9F4;">';
+  html += '  <div class="container-fluid mx-4">';
   html += '    <a class="navbar-brand" href="#"  onclick="createPlayBoardView()">';
-  html += '      <img src="img/icon.png" width="36" height="36" alt="">  ';
+  html += '      <img src="'+nav_icon+'" height="36" alt="">  ';
   html += '<span class="mx-2">歡迎 Welcome, '+pinfo.name+'!</span>';
   html += '    </a>';
   html += '    </div>';
@@ -164,10 +164,10 @@ function getFooterHtml_player() {
 function getNavHtml_helper() {
   var userinfo = getUserInfo()
   var html = '';
-  html += '<nav class="navbar navbar-light" style="background-color: #FCF9F4;">';
-  html += '  <div class="container-fluid mx-4 my-1">';
-  html += '    <a class="navbar-brand" href="#"  onclick="createHelperBoardView()">';
-  html += '      <img src="img/icon.png" width="36" height="36" alt="">  ';
+  html += '<nav class="navbar navbar-light mt-3" style="background-color: #FCF9F4;">';
+  html += '  <div class="container-fluid mx-4">';
+  html += '    <a class="navbar-brand" href="#"  onclick="createPlayBoardView()">';
+  html += '      <img src="'+nav_icon+'" height="36" alt="">  ';
   html += '<span class="mx-2">攤位遊戲 <small><small><small><span class="badge text-bg-warning">工作人員</span></small></small></small></span>';
   html += '    </a>';
   if (userinfo) {
@@ -526,6 +526,22 @@ function createStartView() {
   html += '  <input type="text" class="form-control" placeholder="你的名字 Your Name" aria-label="你的名字 Your Name" aria-describedby="button-addon2" id="input_name">';
   html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return createPlayer();">出發 GO</button>';
   html += '</div>';
+
+  var helper_link = '';
+  helper_link += '<nav class="navbar navbar-expand-lg bg-body-tertiary">';
+  helper_link += '  <div class="container-fluid mx-4 my-1">';
+  helper_link += '    <div class="container navbar-brand col-12">';
+  helper_link += '    <div class="row">';
+  helper_link += '      <div class="col text-center"><p><a href="#" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" onclick="window.location.href = &#39;helper.html&#39;">工作人員↗</a></p></div>';
+  helper_link += '    </div>';
+  helper_link += '    </div>';
+
+  helper_link += '  </div>';
+  helper_link += '</nav>';
+
+  footer.innerHTML = helper_link;
+
+
   div3.innerHTML = html;
   content.appendChild(div);
 }
@@ -692,6 +708,20 @@ function createHelperView() {
   html += '</div>';
   div3.innerHTML = html;
   content.appendChild(div);
+
+  var helper_link = '';
+  helper_link += '<nav class="navbar navbar-expand-lg bg-body-tertiary">';
+  helper_link += '  <div class="container-fluid mx-4 my-1">';
+  helper_link += '    <div class="container navbar-brand col-12">';
+  helper_link += '    <div class="row">';
+  helper_link += '      <div class="col text-center"><p><a href="#" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" onclick="window.location.href = &#39;index.html&#39;">主頁↗</a></p></div>';
+  helper_link += '    </div>';
+  helper_link += '    </div>';
+
+  helper_link += '  </div>';
+  helper_link += '</nav>';
+
+  footer.innerHTML = helper_link;
 
 }
 

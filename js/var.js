@@ -3,6 +3,7 @@ var header = document.getElementById('container_header');
 var content = document.getElementById('container_content');
 var footer = document.getElementById('container_footer');
 var app_name = 'WE DO in the Workplace';
+var nav_icon = 'img/icon01.png';
 
 var cheerUpMsg=[
   // ['ico_compliment.svg', '稱讚 Compliment', '真棒！您做得很好！<br>You’re amazing. You’re doing great!'],

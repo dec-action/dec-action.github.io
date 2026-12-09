@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 $(document).ready(function() {
 
+  const randomNum = Math.floor(Math.random() * 4) + 1;
+  nav_icon = 'img/icon0'+randomNum+'.png';
+
   var userinfo = getUserInfo();
   var cinfo = getCommonInfo();
 
