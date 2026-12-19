@@ -22,7 +22,7 @@ $(document).ready(function() {
   if (cinfo && cinfo.code) {
     gasCommon(cinfo.code);
   }else{
-    createHelperView();
+    createHelperStartView();
   }
 
 });

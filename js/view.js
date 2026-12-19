@@ -55,6 +55,18 @@ function showConfirmModal(title, body, footer) {
   document.getElementById('confirmModalFooter').innerHTML = footer;
   confirmModal.show();
 }
+
+function createPortraitAlertModal() {
+  var contentHTML = '';
+  contentHTML += '<div class="text-center"><div class="row justify-content-center"><div class="col-6"><img class="img-fluid mt-5 mb-5" src="img/warn.png" class="d-block w-70" alt=""></div></div>';
+  contentHTML += '<h3><span class="badge rounded-pill text-bg-warning'+'">不支援豎屏</span></h3></div>';
+
+  document.getElementById('portraitAlertModalTitle').innerHTML = '注意';
+  document.getElementById('portraitAlertModalBody').innerHTML = contentHTML;
+  document.getElementById('portraitAlertModalFooter').innerHTML = '';
+  portraitAlertModal.show();
+}
+
 function submitComMisForm(m_type) {
   inputModal.hide();
   gasComMis(m_type);
@@ -87,42 +99,6 @@ function createSuccessView() {
 
 function createScanView() {
   showScanModal();
-}
-
-function getNavHtml() {
-  var userinfo = getUserInfo();
-  var html = '';
-  html += '<nav class="navbar navbar-light" style="background-color: #FCF9F4;">';
-  html += '  <div class="container-fluid mx-4 my-1">';
-  html += '    <a class="navbar-brand" href="#"  onclick="createMainView()">';
-  html += '      <img src="img/ico_consideration.svg" width="28" height="28" alt="">  ';
-  html += '<span class="mx-2">'+app_name+'</span>';
-  html += '    </a>';
-  html += '      <button class="btn btn-light text-warning"><i class="fa fa-user-circle" style="font-size:28px;" onclick="return createProfileView();"></i></button>';
-  html += '    </div>';
-  
-  html += '  </div>';
-  html += '</nav>';
-  return html;
-}
-
-function getFooterHtml() {
-  var userinfo = getUserInfo();
-  var html = '';
-  html += '<nav class="navbar navbar-expand-lg bg-body-tertiary">';
-  html += '  <div class="container-fluid mx-4 my-1">';
-  html += '    <div class="container navbar-brand col-12">';
-  html += '    <div class="row">';
-  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createMainView();"><i class="fa-solid fa-clipboard-check" style="font-size:28px;"></i></button></div>';
-  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createRankingView();"><i class="fa-solid fa-ranking-star" style="font-size:28px;"></i></button></div>';
-  html += '      <div class="col text-center"><button class="btn btn-light text-warning" type="button" onclick="return createLogoutView();"><i class="fa-solid fa-arrow-right-from-bracket" style="font-size:28px;"></i></button></div>';
-  html += '    </div>';
-  html += '    </div>';
-
-  html += '  </div>';
-  html += '</nav>';
-  return html;
-
 }
 
 function getNavHtml_player() {
@@ -196,6 +172,23 @@ function getFooterHtml_helper() {
   html += '</nav>';
   return html;
 
+}
+
+
+function getNavHtml_quiz() {
+  // var userinfo = getUserInfo()
+  var html = '';
+  html += '<nav class="navbar navbar-light shadow-sm " style="background-color: #FFFFFF;">';
+  html += '  <div class="container-fluid mx-5 px-5 my-3">';
+  html += '      <div class="col-3"><h5><span class="badge rounded-pill text-bg-light">Chan Tai Man <span class="badge rounded-pill text-bg-warning">'+score+'</span></span><h5></div>';
+  html += '<div class="col-6"><h5>聖誕節的真相 The Whole Story of Christmas</h5></div>';
+  
+  html += '<div class="col-3 text-warning"><div class="progress" style="height: 10px;width: 100%;"><div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div></div></div>';
+  
+  html += '    </div>';
+  html += '  </div>';
+  html += '</nav>';
+  return html;
 }
 
 function createLogoutView_player() {
@@ -471,8 +464,10 @@ function createPlayBoardView() {
   content.appendChild(div);
   div.id = 'mainPage';
   var html = '<div class="container col-11 mt-5 pb-5"><ul class="list-group pb-5 mb-5">';
+  // html += '<div class="alert alert-warning" role="alert"><strong>ID: '+pinfo.pid.slice(-4)+'</strong></div>';
   html += '<li class="list-group-item d-flex justify-content-between align-items-center text-bg-warning">';
   html += '<strong>印花卡 Stamp card</strong>';
+  html += '<span class="badge text-bg-light">ID: '+pinfo.pid.slice(-4)+'</span>';
   html += '</li>';
   html += '<li class="list-group-item d-flex justify-content-between align-items-center ">';
   html += '<div class="container col-12 text-center mt-2 mb-2 px-1 py-2">';
@@ -520,7 +515,7 @@ function createStartView() {
   div.appendChild(div3);
 
   var html = '';
-  html += '<img class="img-fluid mt-1 mb-1" src="img/img01.png" class="d-block w-10" alt="">';
+  html += '<img class="col-12 col-lg-4 col img-fluid mt-1 mb-1" src="img/img01.png" alt="">';
   html += '<h2 class="font-weight-normal">攤位遊戲 Game Booths</h2>';
   html += '<div class="input-group col-11 mt-5">';
   html += '  <input type="text" class="form-control" placeholder="你的名字 Your Name" aria-label="你的名字 Your Name" aria-describedby="button-addon2" id="input_name">';
@@ -689,7 +684,7 @@ function createHelperBoardView() {
 }
 
 
-function createHelperView() {
+function createHelperStartView() {
 
   initViews();
   setHeaderTitle('h2', '  ');
@@ -700,11 +695,232 @@ function createHelperView() {
   div.appendChild(div3);
 
   var html = '';
-  html += '<img class="img-fluid mt-1 mb-1" src="img/img01.png" class="d-block w-10" alt="">';
+  html += '<img class="col-12 col-lg-4 col img-fluid mt-1 mb-1" src="img/img01.png" alt="">';
   html += '<h2 class="font-weight-normal">攤位遊戲 <small><small><small><small><small><span class="badge text-bg-warning">工作人員</span></small></small></small></small></small></h2>';
   html += '<div class="input-group col-11 mt-5">';
   html += '  <input class="form-control align-self-center" type="password" id="input_pw" placeholder="全體密碼">';
   html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return attempt();">GO</button>';
+  html += '</div>';
+  div3.innerHTML = html;
+  content.appendChild(div);
+
+  var helper_link = '';
+  helper_link += '<nav class="navbar navbar-expand-lg bg-body-tertiary">';
+  helper_link += '  <div class="container-fluid mx-4 my-1">';
+  helper_link += '    <div class="container navbar-brand col-12">';
+  helper_link += '    <div class="row">';
+  helper_link += '      <div class="col text-center"><p><a href="#" class="link-warning link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" onclick="window.location.href = &#39;index.html&#39;">主頁↗</a></p></div>';
+  helper_link += '    </div>';
+  helper_link += '    </div>';
+
+  helper_link += '  </div>';
+  helper_link += '</nav>';
+
+  footer.innerHTML = helper_link;
+
+}
+
+function createQuizGameView() {
+
+
+  if (current_q==-1 && initQuizGame()) {
+    initViews();
+    shuffle(ans_sequence);
+
+    header.innerHTML = getNavHtml_quiz();
+
+
+    const display = Object.assign(document.createElement('h1'), { id: 'display', hidden: true});
+    const startBtn = Object.assign(document.createElement('button'), { id: 'startBtn', hidden: true});
+    const pauseBtn = Object.assign(document.createElement('button'), { id: 'pauseBtn', hidden: true});
+    const resetBtn = Object.assign(document.createElement('button'), { id: 'resetBtn', hidden: true});
+    footer.append(display);
+    footer.append(startBtn);
+    footer.append(pauseBtn);
+    footer.append(resetBtn);
+    timer(1,0);
+    startBtn.click();
+
+  }else if (current_q<0) {
+    createQuizBoardView();
+    return;
+  }
+
+  var qinfo = getQuizInfo();
+
+  var q = qinfo.qbank[q_sequence[current_q]];
+  var quention = q.question.split(/(?<=^\S+)\s+/);
+  var hints = q.hints.split(/(?<=^\S+)\s+/);
+  
+  var ans = [];
+  ans_sequence.forEach(a => {
+    var an = q[a].split(/(?<=^\S+)\s+/);
+    ans.push(an);
+  });
+  var g_star = 3 - q.dif;
+
+  var html = '';
+
+  html += '<div class="container col-11 text-center px-5 pt-5">';
+
+  html += '<div class="row">';
+  html += '<div class="col mx-5 px-5">';
+  html += '<ul class="list-group">';
+  html += '  <li class="list-group-item list-group-item-light d-flex justify-content-between align-items-center"><h5>Question '+(current_q+1)+'</h5><h5>';
+
+  for (var i = 0; i < g_star; i++) {
+    html += '<i class="fa-solid fa-star text-secondary"></i>';
+  }
+  for (var i = 0; i < q.dif; i++) {
+    html += '<i class="fa-solid fa-star text-warning"></i>';
+  }
+
+  html += '</h5></li>';
+
+  html += '  <li class="list-group-item">';
+  html += '<div class="row">';
+  html += '<div class="col-7 text-start">';
+  html += '<div class="m-3">';
+  html += '<h4>'+quention[0]+'</h4>';
+  html += '<h4>'+(quention[1] ? quention[1] : '')+'</h4>';
+  html += '</div>';
+  html += '</div>';
+  html += '<div class="col-5">';
+  html += '<div style="height: 200px;">';
+  html += '<div class="alert alert-'+(showHint?'warning':'light')+' w-100 h-100 mb-0" role="alert"><h5><i class="fa-solid fa-lightbulb text-'+(showHint?'warning':'text-muted')+'"></i></h5>';
+  html += '<div class="w-100 h0100 text-start">';
+  if (showHint) {
+    html += '<p>'+hints[0]+'</p><p>'+(hints[1] ? hints[1] : '')+'</p>';
+  }
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+  html += '  </li>';
+  html += '</ul>';
+  html += '</div>';
+  html += '</div>';
+
+
+  html += '<div class="row mt-5">';
+  html += '<div class="col mx-5 px-5">';
+  html += '<div class="row">';
+
+  html += '<div class="col-2">';
+html += '<button type="button" class="btn btn-'+(game_tools[0]?'warning':'secondary')+' rounded-pill btn-lg text-white m-2 shadow'+(!freezeGameTools&&game_tools[0]?'':' disabled')+'" style="height:100px;width:100px" onclick="return useGameTool(0);"><i class="fa-solid fa-lightbulb" style="font-size:48px;"></i></button><br>';
+html += '<button type="button" class="btn btn-'+(game_tools[1]?'warning':'secondary')+' rounded-pill btn-lg text-white m-2 shadow'+(!freezeGameTools&&game_tools[1]?'':' disabled')+'" style="height:100px;width:100px" onclick="return useGameTool(1);"><i class="fa-solid fa-percent" style="font-size:48px;"></i></button><br>';
+html += '<button type="button" class="btn btn-'+(game_tools[2]?'warning':'secondary')+' rounded-pill btn-lg text-white m-2 shadow'+(!freezeGameTools&&game_tools[2]?'':' disabled')+'" style="height:100px;width:100px" onclick="return useGameTool(2);"><i class="fa-solid fa-forward" style="font-size:48px;"></i></button>';
+  html += '</div>';
+
+  html += '<div class="col-8">';
+  html += '<div class="row">';
+  html += '<div class="col mb-3">';
+  html += '<div role="alert" class="w-100 h-100 shadow-sm alert alert-'+(ans_card_reveal?(ans_sequence[0]=='choice_1'?'success"':(ans_sequence[0]==current_a?'danger"':'secondary"')):(tool_hide_ans.includes(ans_sequence[0])?'secondary"':'warning" onclick="checkAns(&#39;'+ans_sequence[0]+'&#39;)"'))+'><h3><span class="badge rounded-pill text-bg-warning my-2">A</span></h3><h5>'+ans[0][0]+'</h5><h5>'+ans[0][1]+'</h5></div>';
+  html += '</div>';
+  html += '<div class="col mb-3">';
+  html += '<div role="alert" class="w-100 h-100 shadow-sm alert alert-'+(ans_card_reveal?(ans_sequence[1]=='choice_1'?'success"':(ans_sequence[1]==current_a?'danger"':'secondary"')):(tool_hide_ans.includes(ans_sequence[1])?'secondary"':'warning" onclick="checkAns(&#39;'+ans_sequence[1]+'&#39;)"'))+'><h3><span class="badge rounded-pill text-bg-warning my-2">B</span></h3><h5>'+ans[1][0]+'</h5><h5>'+ans[1][1]+'</h5></div>';
+  html += '</div>';
+  html += '</div>';
+  html += '<div class="row">';
+  html += '<div class="col mb-5">';
+  html += '<div role="alert" class="w-100 h-100 shadow-sm alert alert-'+(ans_card_reveal?(ans_sequence[2]=='choice_1'?'success"':(ans_sequence[2]==current_a?'danger"':'secondary"')):(tool_hide_ans.includes(ans_sequence[2])?'secondary"':'warning" onclick="checkAns(&#39;'+ans_sequence[2]+'&#39;)"'))+'><h3><span class="badge rounded-pill text-bg-warning my-2">C</span></h3><h5>'+ans[2][0]+'</h5><h5>'+ans[2][1]+'</h5></div>';
+  html += '</div>';
+  html += '<div class="col mb-5">';
+  html += '<div role="alert" class="w-100 h-100 shadow-sm alert alert-'+(ans_card_reveal?(ans_sequence[3]=='choice_1'?'success"':(ans_sequence[3]==current_a?'danger"':'secondary"')):(tool_hide_ans.includes(ans_sequence[3])?'secondary"':'warning" onclick="checkAns(&#39;'+ans_sequence[3]+'&#39;)"'))+'><h3><span class="badge rounded-pill text-bg-warning my-2">D</span></h3><h5>'+ans[3][0]+'</h5><h5>'+ans[3][1]+'</h5></div>';
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+
+  html += '<div class="col-2">';
+html += '<button type="button" class="btn btn-info btn-lg rounded-pill text-white m-2 shadow'+(freezeNextBtn?' disabled':'')+'" style="height:330px;width:100px" onclick="return nextQuest();"><i class="fa-solid fa-caret-right" style="font-size:48px;"></i></button>';
+  html += '</div>';
+
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+
+  html += '</div>';
+  content.innerHTML = html;
+}
+
+function createQuizBoardView() {
+  var qinfo = getQuizInfo();
+
+  initViews();
+
+  var html = '';
+
+  html += '<div class="container col_12 text-center px-5 pt-5">';
+  html += '  <div class="row mx-5 mt-5">';
+  html += '    <div class="col-9">';
+  html += '      <div class="row-4 mb-5">';
+  html += '<div class="alert alert-info" role="alert">';
+  html += '  <p class="mt-3"><strong><span class="badge rounded-pill text-bg-info">問答遊戲 Quiz Game</span></strong></p>';
+  html += '  <h1 class="mb-3">聖誕節的真相 The Whole Story of Christmas</h1>';
+  html += '</div>';
+  html += '      </div>';
+  html += '      <div class="row-8 overflow-auto" style="max-height: 500px;">';
+  html += '<ul class="list-group text-start">';
+  html += '  <li class="list-group-item sticky-top top-0 bg-light text-secondary px-4 py-3" aria-current="true"><h1><i class="fa-solid fa-trophy"></i> Ranking<h1></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center" style="color: #FFDF00;"><h2 class="font-monospace"><i class="fa-solid fa-medal"></i><strong>Ann </strong></h2><h2><span class="badge rounded-pill" style="background-color: #FFDF00;">500</span></h2></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center" style="color: #C0C0C0;"><h3 class="font-monospace"><i class="fa-solid fa-medal"></i><strong>Ben</strong></h3><h3><span class="badge rounded-pill" style="background-color: #C0C0C0;">300</span></h3></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center" style="color: #CD7F32;"><h4 class="font-monospace"><i class="fa-solid fa-medal" ></i><strong>Cindy</strong></h4><h4><span class="badge rounded-pill" style="background-color: #CD7F32;">200</span></h4></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">4</span> Daniel</h5><h5><span class="badge rounded-pill text-bg-light">199</span></h5></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">5</span> Eva</h5><h5><span class="badge rounded-pill text-bg-light">180</span></h5></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">6</span> Fred</h5><h5><span class="badge rounded-pill text-bg-light">170</span></h5></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">7</span> George</h5><h5><span class="badge rounded-pill text-bg-light">120</span></h5></li>';
+  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">8</span> Helen</h5><h5><span class="badge rounded-pill text-bg-light">100</span></h5></li>';
+  html += '</ul>';
+  html += '      </div>';
+  html += '    </div>';
+  html += '    <div class="col-3">';
+  html += '<div class="input-group">';
+  html += '  <input class="form-control align-self-center" type="text" id="input_psid" placeholder="Your ID">';
+  html += '  <button class="btn btn-info" type="button" id="button-addon2" onclick="return createQuizGameView();">GO</button>';
+  html += '    </div>';
+
+  html += '<div id="carouselExampleSlidesOnly" class="carousel slide mt-5 mx-5" data-bs-ride="carousel" data-bs-touch="false">';
+  html += '  <div class="carousel-inner rounded-4">';
+  html += '    <div class="carousel-item">';
+  html += '      <img src="img/spring.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
+  html += '    </div>';
+  html += '    <div class="carousel-item active">';
+  html += '      <img src="img/summer.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
+  html += '    </div>';
+  html += '    <div class="carousel-item">';
+  html += '      <img src="img/autumn.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
+  html += '    </div>';
+  html += '    <div class="carousel-item">';
+  html += '      <img src="img/winter.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
+  html += '    </div>';
+  html += '  </div>';
+  html += '</div>';
+
+  html += '</div>';
+
+  html += '    </div>';
+  html += '  </div>';
+  html += '</div>';
+  content.innerHTML = html;
+}
+
+function createQuizStartView() {
+
+  initViews();
+  setHeaderTitle('h2', '  ');
+  var div = createCustomElement('div', 'd-flex flex-column align-items-center mt-5');
+  div.id='game';
+  var div3 = createCustomElement('div', 'text-center col-8');
+ 
+  div.appendChild(div3);
+
+  var html = '';
+  html += '<img class="col-12 col-lg-4 col img-fluid mt-1 mb-1" src="img/img01.png" alt="">';
+  html += '<h2 class="font-weight-normal">攤位遊戲 <small><small><small><small><small><span class="badge text-bg-info">Quiz Game</span></small></small></small></small></small></h2>';
+  html += '<div class="input-group mt-5">';
+  html += '  <input class="form-control align-self-center" type="password" id="input_pw" placeholder="全體密碼">';
+  html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return attempt_quiz();">GO</button>';
   html += '</div>';
   div3.innerHTML = html;
   content.appendChild(div);

@@ -36,6 +36,16 @@ function attempt() {
   }
 }
 
+function attempt_quiz() {
+  var input_pw = document.getElementById('input_pw');
+  if (input_pw.value) {
+    confirmModal.hide();
+    gasQuiz(input_pw.value);
+  }else{
+    alert('請輸入全體密碼\nPlease input common passcode');
+  }
+}
+
 function closeTimer() {
   confirmModal.hide();
 }
@@ -268,6 +278,101 @@ function getCommonInfo() {
 
 }
 
+function getQuizInfo() {
+  
+  var data = sessionStorage.getItem('qinfo');
+  if (data == null) {
+    return null;
+  }else{
+    var qinfo = JSON.parse(data);
+    return qinfo;    
+  }
+
+}
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function initQuizGame() {
+  var qinfo = getQuizInfo();
+  if (qinfo) {
+    q_sequence = Object.keys(qinfo.qbank);
+    shuffle(q_sequence);
+    num_of_q = q_sequence.length;
+    current_q = 0;
+    current_a = '';
+    game_tools = [true,true,true];
+    ans_sequence = ['choice_1','choice_2','choice_3','choice_4'];
+    tool_hide_ans = [];
+    shuffle(tool_hide_ans);
+    tool_hide_ans.pop();
+    freezeNextBtn = true;
+    freezeGameTools = false;
+    showHint = false;
+    score = 0;
+    ans_card_reveal = false;
+
+    return true;
+  }
+
+  alert('No Quiz Data!');
+  return false;
+}
+
+function nextQuest() {
+  current_q++;
+  showHint = false;
+  ans_card_reveal = false;
+  freezeNextBtn = true;
+  freezeGameTools = false;
+  shuffle(ans_sequence);
+  createQuizGameView();
+}
+
+function useGameTool(ind) {
+  game_tools[ind] = false;
+  switch (ind) {
+    case 0:
+      showHint = true;
+      createQuizGameView();
+      break;
+    case 1:
+      tool_hide_ans = ['choice_2','choice_3','choice_4'];
+      shuffle(tool_hide_ans);
+      tool_hide_ans.pop();
+      createQuizGameView();
+      tool_hide_ans = [];
+      break;
+    case 2:
+      nextQuest();
+      break;
+    default:
+  }
+}
+
+function checkAns(choice) {
+  current_a = choice;
+  var qinfo = getQuizInfo();
+  var q = qinfo.qbank[q_sequence[current_q]];
+  if (current_a == 'choice_1') {
+    score += (10 * q.dif);
+    freezeNextBtn = false;
+  }else{
+    score -= 10;
+    triggerWindyLeaves();
+  }
+
+  ans_card_reveal = true;
+  showHint = true;
+  freezeGameTools = true;
+  createQuizGameView();
+}
+
 function gasComMis(code) {
   var content = code;
   on();
@@ -351,7 +456,8 @@ function gasCommon(code) {
         var res = data.res;
         res.code = code;
         sessionStorage.setItem('cinfo', JSON.stringify(res));
-        console.log(JSON.stringify(res,0,2));
+        // console.log(JSON.stringify(res,0,2));
+        // oauth2SignIn()
         createHelperBoardView();
       }else{
         createErrorView(data.error_msg);
@@ -359,4 +465,66 @@ function gasCommon(code) {
     }
     off();
   });
+}
+
+function gasQuiz(code) {
+  on();
+  confirmModal.hide();
+  var url = GAS_URL+'?action=common_quiz&code='+code;
+  $.getJSON(url, function(data) {
+    if (data !== null) {
+      if (data.status=='0') {
+        quiz_on = true;
+        var res = data.res;
+        res.code = code;
+        sessionStorage.setItem('qinfo', JSON.stringify(res));
+        const portraitQuery = window.matchMedia("(orientation: portrait)");
+        checkOrientation(portraitQuery);
+        createQuizBoardView();
+      }else{
+        createErrorView(data.error_msg);
+        logout();
+      }
+    }
+    off();
+  });
+}
+
+async function gasLogin(access_token) {
+  
+  const payload = {
+    action: 'login',
+    token: access_token
+  };
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+
+      if (data !== null) {
+        if (data.status=='0') {
+          window.history.pushState({}, document.title, "?");
+          sessionStorage.setItem('userinfo', JSON.stringify(data.res));
+          sessionStorage.setItem('access_token', access_token);
+          createHelperBoardView();
+          off();
+        }else if (data.error_code=='106') {
+          alert('No access. 您需要存取權限。');
+          logout();
+        }else{
+          alert('Timeout, please login again. 已逾時，請重新登入');
+          logout();
+        }
+      }
+
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
 }
