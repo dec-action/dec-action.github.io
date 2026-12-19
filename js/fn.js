@@ -366,6 +366,8 @@ function checkAns(choice) {
     score -= 10;
     triggerWindyLeaves();
   }
+  const score_ele = document.getElementById('score');
+  score_ele.innerHTML = score;
 
   ans_card_reveal = true;
   showHint = true;

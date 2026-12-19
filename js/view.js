@@ -180,7 +180,7 @@ function getNavHtml_quiz() {
   var html = '';
   html += '<nav class="navbar navbar-light shadow-sm " style="background-color: #FFFFFF;">';
   html += '  <div class="container-fluid mx-5 px-5 my-3">';
-  html += '      <div class="col-3"><h5><span class="badge rounded-pill text-bg-light">Chan Tai Man <span class="badge rounded-pill text-bg-warning">'+score+'</span></span><h5></div>';
+  html += '      <div class="col-3"><h5><span class="badge rounded-pill text-bg-light">Chan Tai Man <span class="badge rounded-pill text-bg-warning" id="score">'+score+'</span></span><h5></div>';
   html += '<div class="col-6"><h5>聖誕節的真相 The Whole Story of Christmas</h5></div>';
   
   html += '<div class="col-3 text-warning"><div class="progress" style="height: 10px;width: 100%;"><div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div></div></div>';
