@@ -493,13 +493,13 @@ function getScanData(data) {
       if (hbooth == 'gift') {
         createErrorView('請前往攤位區');
       }else{
-        var code = window.btoa(obj.c);
+        var code = obj.c;
         gasStamp(code);      
       }
       break;
     case 'gift':
       if (hbooth == 'gift') {
-        var code = window.btoa(obj.c);
+        var code = obj.c;
         gasGift(decodeForm(code));
       }else{
         createErrorView('請前往禮物區');
