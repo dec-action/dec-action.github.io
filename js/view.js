@@ -185,11 +185,11 @@ function getFooterHtml_helper() {
 
 
 function getNavHtml_quiz() {
-  // var userinfo = getUserInfo()
+  var pinfo = getPlayerInfo();
   var html = '';
   html += '<nav class="navbar navbar-light shadow-sm " style="background-color: #FFFFFF;">';
   html += '  <div class="container-fluid mx-5 px-5 my-3">';
-  html += '      <div class="col-3"><h5><span class="badge rounded-pill text-bg-light">Chan Tai Man <span class="badge rounded-pill text-bg-warning" id="score">'+score+'</span></span><h5></div>';
+  html += '      <div class="col-3"><h5><span class="badge rounded-pill text-bg-light">'+pinfo.name+' <span class="badge rounded-pill text-bg-warning" id="score">'+score+'</span></span><h5></div>';
   html += '<div class="col-7"><h5>關於聖誕節，你知道多少？ How Much Do You Know About Christmas?</h5></div>';
   
   html += '<div class="col-2"><div class="progress" style="height: 10px;width: 100%;"><div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div></div></div>';
@@ -718,7 +718,7 @@ function createHelperBoardView() {
   html += '<button type="button" class="btn btn-warning text-white mx-2 col-3" style="height:70px" onclick="createTimeToolkitView()"><i class="fa-solid fa-stopwatch" style="font-size:36px;"></i></button>';
   if (hbooth) {
     console.log(JSON.stringify(cinfo.booths,0,2));
-    html += '<button type="button" class="btn btn-warning text-white mx-2 col-5" style="height:70px" onclick="createScanView()"><i class="fa-solid fa-stamp" style="font-size:28;"></i><br>'+cinfo.booths[hbooth].name+'</button>';
+    html += '<button type="button" class="btn btn-warning text-white mx-2 col-5" style="height:70px" onclick="createScanView()"><i class="fa-solid fa-stamp" style="font-size:28;"></i><br>'+(hbooth=='gift'?'禮物':cinfo.booths[hbooth].name)+'</button>';
   }else{
     html += '<button type="button" class="btn btn-warning text-white mx-2 col-5 disabled" style="height:70px"><i class="fa-solid fa-stamp" style="font-size:28;"></i></button>';
   }
@@ -768,6 +768,12 @@ function createHelperStartView() {
 }
 
 function createEndGameView() {
+  var bonus = (rem_time>0) ? rem_time*100 : 0;
+  game_form.score = score+bonus;
+  game_form.rem_time = rem_time;
+  game_form.tool = game_tools;
+  gasSubmitQuiz();
+
   var title = '';
   var body = '';
   body += '<div class="d-flex col flex-column align-items-center py-5">';
@@ -784,7 +790,7 @@ function createEndGameView() {
     body += '  <div class="rank-box mt-5" style="display: none;" id="rank-box">';
     body += '    <div class="rank-inner">';
     body += '      <span class="rank-label">Rank</span>';
-    body += '      <span class="rank-number" data-target="42">0</span>';
+    body += '      <span class="rank-number" data-target="0" id="rank-number">0</span>';
     body += '    </div>';
     body += '  </div>';
     title = '<h1>恭喜 Congratulations!</h1>';
@@ -802,12 +808,9 @@ function createEndGameView() {
   var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" class="btn btn-lg btn-warning mx-5 px-5 text-center disabled" id="goToHomeBtn" onclick="return goToHome();"><h4 class="mb-0">OK</h4></button></div>';
 
   showResultModal(title, body, footer);
-  game_form.rem_time = rem_time;
-  console.log(JSON.stringify(game_form,0,2));
 
   if (rem_time > 0) {
     setTimeout(() => {
-      var bonus = rem_time*100;
       const bonusEl = document.getElementById('bonus');
       bonusEl.innerHTML = '<span class="badge rounded-pill text-bg-light text-muted my-5"><h4>額外加分 Bonus: +'+bonus+' (+'+rem_time+'s)</h4></span>';
       setTimeout(() => {
@@ -1064,7 +1067,7 @@ function createQuizBoardView() {
 
   html += '<div class="input-group mt-5">';
   html += '  <input class="form-control align-self-center" type="text" id="input_psid" placeholder="Your ID">';
-  html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return createQuizGameView();">GO</button>';
+  html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return getQuizPlayer();">GO</button>';
   html += '    </div>';
 
   html += '</div>';
@@ -1080,20 +1083,22 @@ function createQuizBoardView() {
   // playBtn.click();
 
 
-    let gameData = [
-        { "name": "ShadowSlayer", "score": 9850 },
-        { "name": "PixelNinja", "score": 12400 },
-        { "name": "CyberKnight", "score": 15200 },
-        { "name": "陳小明", "score": 15200 },
-        { "name": "StarLord_99", "score": 11150 },
-        { "name": "GlitchHunter", "score": 7300 },
-        { "name": "OmegaWolf", "score": 13890 },
-        { "name": "FrostByte", "score": 6950 },
-        { "name": "SolarFlare", "score": 6400 },
-        { "name": "NightOwl", "score": 5820 },
-        { "name": "TurboRex", "score": 5100 }
-    ];
-    renderLeaderboard(gameData);
+    // let gameData = [
+    //     { "name": "ShadowSlayer", "score": 9850 },
+    //     { "name": "PixelNinja", "score": 12400 },
+    //     { "name": "CyberKnight", "score": 15200 },
+    //     { "name": "陳小明", "score": 15200 },
+    //     { "name": "StarLord_99", "score": 11150 },
+    //     { "name": "GlitchHunter", "score": 7300 },
+    //     { "name": "OmegaWolf", "score": 13890 },
+    //     { "name": "FrostByte", "score": 6950 },
+    //     { "name": "SolarFlare", "score": 6400 },
+    //     { "name": "NightOwl", "score": 5820 },
+    //     { "name": "TurboRex", "score": 5100 }
+    // ];
+  // console.log(JSON.stringify(qinfo.game_data,0,2));
+    renderLeaderboard(qinfo.game_data);
+
 }
 
 function createQuizStartView() {

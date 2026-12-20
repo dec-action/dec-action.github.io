@@ -22,4 +22,5 @@ var ans_card_reveal = false;
 var quiz_on = false;
 var rem_time = 0;
 var game_time = {'min':1, 'sec':0};
-var game_form = {'answers':{}, 'score':0, 'pid':-1, 'rem_time':0};
+var game_form = {'answers':{}, 'score':0, 'pid':-1, 'rem_time':0, 'name':'', 'tool':[]};
+var new_rank = null;

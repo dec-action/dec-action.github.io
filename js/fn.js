@@ -327,7 +327,12 @@ function shuffle(array) {
 }
 
 function initQuizGame() {
+  var pinfo = getPlayerInfo();
   var qinfo = getQuizInfo();
+  qinfo.qbank = pinfo.qbank;
+  sessionStorage.setItem('qinfo', JSON.stringify(qinfo));
+
+
   if (qinfo) {
     q_sequence = Object.keys(qinfo.qbank);
     shuffle(q_sequence);
@@ -345,7 +350,8 @@ function initQuizGame() {
     score = 0;
     ans_card_reveal = false;
     rem_time = 0;
-    game_form = {'answers':{}, 'score':0, 'pid':-1, 'rem_time':0};
+    game_form = {'answers':{}, 'score':0, 'pid':pinfo.pid, 'rem_time':0, 'name':pinfo.name, 'tool':game_tools};
+    new_rank = null;
 
     return true;
   }
@@ -429,6 +435,18 @@ function goToHome() {
 }
 
 
+
+function getQuizPlayer() {
+  var psid = document.getElementById('input_psid');
+  if (psid.value) {
+    inputModal.hide();
+    gasGetPid(psid.value);
+  }else{
+    alert('請輸入你的ID\nPlease input your ID');
+  }
+}
+
+
 function addScore(points) {
     score += points;
 
@@ -452,31 +470,6 @@ function addScore(points) {
       { opacity: 0, transform: 'translateY(-25px)' }
     ], { duration: 600, easing: 'ease-out' }).onfinish = () => pop.remove();
 
-
-    const goToHomeBtn = document.getElementById('goToHomeBtn');
-    goToHomeBtn.classList.remove('disabled');
-    const load_rank = document.getElementById('load_rank');
-    load_rank.style.display = 'none';
-    if (score>0) { 
-      const rank_box = document.getElementById('rank-box');
-      rank_box.style.display = 'block';
-      const rankEl = document.querySelector('.rank-number');
-      const target = +rankEl.getAttribute('data-target');
-      const duration = 1000;
-      const stepTime = Math.max(Math.floor(duration / target), 20);
-      playSound('flag');
-      
-      let current = 0;
-      const timer = setInterval(() => {
-        current += Math.ceil(target / (duration / stepTime));
-        if (current >= target) {
-          rankEl.textContent = `#${target}`;
-          clearInterval(timer);
-        } else {
-          rankEl.textContent = `#${current}`;
-        }
-      }, stepTime);
-    }
 
 }
 
@@ -697,6 +690,103 @@ async function gasGift(code) {
       }
     }
     off();
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
+}
+
+async function gasGetPid(code) {
+  on();
+
+  const payload = {
+    action: 'getPid',
+    id: code
+  };
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (data !== null) {
+      if (data.status=='0') {
+        sessionStorage.setItem('pinfo', JSON.stringify(data.res));
+        createQuizGameView();
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
+    off();
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
+}
+
+async function gasSubmitQuiz(code) {
+  const payload = game_form;
+  payload.action = 'submitQuiz';
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (data !== null) {
+      if (data.status=='0') {
+        var qinfo = getQuizInfo();
+        qinfo.game_data = data.res.games_data;
+        sessionStorage.setItem('qinfo', JSON.stringify(qinfo));
+        var pinfo = getPlayerInfo();
+
+        const goToHomeBtn = document.getElementById('goToHomeBtn');
+        goToHomeBtn.classList.remove('disabled');
+        const load_rank = document.getElementById('load_rank');
+        load_rank.style.display = 'none';
+        if (score>0) { 
+          var new_data = qinfo.game_data;
+          var targetPid = pinfo.pid;
+
+          // Sort highest to lowest
+          const sortedData = [...new_data].sort((a, b) => b.score - a.score);
+          const rank = sortedData.findIndex(item => item.pid === targetPid);
+          const rank_value = (Number(rank)+1);
+          const rank_str = rank_value.toString();
+
+          const rank_box = document.getElementById('rank-box');
+          rank_box.style.display = 'block';
+          const rankEl = document.querySelector('.rank-number');
+          rankEl.setAttribute("data-target", rank_str);
+          const target = +rankEl.getAttribute('data-target');
+          const duration = 1000;
+          const stepTime = Math.max(Math.floor(duration / target), 20);
+          playSound('flag');
+          
+          let current = 0;
+          const timer = setInterval(() => {
+            current += Math.ceil(target / (duration / stepTime));
+            if (current >= target) {
+              rankEl.textContent = `#${target}`;
+              clearInterval(timer);
+            } else {
+              rankEl.textContent = `#${current}`;
+            }
+          }, stepTime);
+        }
+
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
   } catch (error) {
     console.error('Failed to read response:', error);
   }
