@@ -67,6 +67,19 @@ function createPortraitAlertModal() {
   portraitAlertModal.show();
 }
 
+function showResultModal(title, body, footer) {
+  header.innerHTML = '';
+  content.innerHTML = '';
+  document.getElementById('resultModalTitle').innerHTML = '';
+  document.getElementById('resultModalBody').innerHTML = '';
+  document.getElementById('resultModalFooter').innerHTML = '';
+
+  document.getElementById('resultModalTitle').innerHTML = title;
+  document.getElementById('resultModalBody').innerHTML = body;
+  document.getElementById('resultModalFooter').innerHTML = footer;
+  resultModal.show();
+}
+
 function submitComMisForm(m_type) {
   inputModal.hide();
   gasComMis(m_type);
@@ -146,11 +159,7 @@ function getNavHtml_helper() {
   html += '      <img src="'+nav_icon+'" height="36" alt="">  ';
   html += '<span class="mx-2">攤位遊戲 <small><small><small><span class="badge text-bg-warning">工作人員</span></small></small></small></span>';
   html += '    </a>';
-  if (userinfo) {
-    html += '      <button class="btn btn-light text-warning"><i class="fa-solid fa-user-tag" style="font-size:28px;" onclick="return createLogoutView();"></i></button>';
-  }else{
-    html += '      <button class="btn btn-light text-secondary"><i class="fa-solid fa-user-clock" style="font-size:28px;" onclick="return oauth2SignIn();"></i></button>';
-  }
+  html += '      <button class="btn btn-light text-warning"><i class="fa-solid fa-id-card-clip" style="font-size:28px;" onclick="return createInputHelperBooth();"></i></button>';
   html += '    </div>';
   html += '  </div>';
   html += '</nav>';
@@ -181,9 +190,9 @@ function getNavHtml_quiz() {
   html += '<nav class="navbar navbar-light shadow-sm " style="background-color: #FFFFFF;">';
   html += '  <div class="container-fluid mx-5 px-5 my-3">';
   html += '      <div class="col-3"><h5><span class="badge rounded-pill text-bg-light">Chan Tai Man <span class="badge rounded-pill text-bg-warning" id="score">'+score+'</span></span><h5></div>';
-  html += '<div class="col-6"><h5>聖誕節的真相 The Whole Story of Christmas</h5></div>';
+  html += '<div class="col-7"><h5>關於聖誕節，你知道多少？ How Much Do You Know About Christmas?</h5></div>';
   
-  html += '<div class="col-3 text-warning"><div class="progress" style="height: 10px;width: 100%;"><div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div></div></div>';
+  html += '<div class="col-2"><div class="progress" style="height: 10px;width: 100%;"><div id="progressBar" class="progress-bar bg-warning" role="progressbar" style="width: 100%;"></div></div></div>';
   
   html += '    </div>';
   html += '  </div>';
@@ -636,9 +645,42 @@ function createTimeToolkitView() {
 
 }
 
+function createInputHelperBooth() {
+  var cinfo = getCommonInfo();
+  var body = '';
+
+  if (cinfo && cinfo.booths) {
+
+  var input_booths = cinfo.booths;
+  input_booths.gift = {'name':'禮物'};
+
+  body += '<div class="d-flex col flex-column align-items-center">';
+  body += '<div class="input-group my-3 m-3">';
+  body += '<span class="input-group-text" id="basic-addon1">我負責的攤位</span>';
+  body += '  <select class="form-select" id="input_helper_booth">';
+  Object.keys(cinfo.booths).forEach(key => {
+    body += '    <option value='+`${key}`+'>'+cinfo.booths[key].name+'</option>';
+  });
+  body += '  </select>';
+  body += '</div>';
+  body += '</div>';
+  }else{
+    html += '<span>沒有服務 No Services</span>';
+  }
+
+  var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" class="btn btn-lg btn-warning mx-5 px-5 text-center" onclick="return createHelperBoardView();">OK</button></div>';
+  showConfirmModal('請輸入',body,footer);
+}
+
 
 function createHelperBoardView() {
+  var input_helper_booth = document.getElementById('input_helper_booth');
+  if (input_helper_booth) {
+    sessionStorage.setItem('helper_booth', input_helper_booth.value);
+    confirmModal.hide();
+  }
   var cinfo = getCommonInfo();
+  var hbooth = getHelperInfo();
 
   initViews();
 
@@ -674,7 +716,12 @@ function createHelperBoardView() {
   html += '<div class="col-12 d-flex flex-column align-items-center">';
   html += '<div class="col-11">';
   html += '<button type="button" class="btn btn-warning text-white mx-2 col-3" style="height:70px" onclick="createTimeToolkitView()"><i class="fa-solid fa-stopwatch" style="font-size:36px;"></i></button>';
-  html += '<button type="button" class="btn btn-warning text-white mx-2 col-5" style="height:70px" onclick="createStampQRView()" disabled><i class="fa-solid fa-stamp" style="font-size:28;"></i><br>問答遊戲</button>';
+  if (hbooth) {
+    console.log(JSON.stringify(cinfo.booths,0,2));
+    html += '<button type="button" class="btn btn-warning text-white mx-2 col-5" style="height:70px" onclick="createScanView()"><i class="fa-solid fa-stamp" style="font-size:28;"></i><br>'+cinfo.booths[hbooth].name+'</button>';
+  }else{
+    html += '<button type="button" class="btn btn-warning text-white mx-2 col-5 disabled" style="height:70px"><i class="fa-solid fa-stamp" style="font-size:28;"></i></button>';
+  }
   html += '</div>';
   html += '</div>';
 
@@ -720,6 +767,56 @@ function createHelperStartView() {
 
 }
 
+function createEndGameView() {
+  var title = '';
+  var body = '';
+  body += '<div class="d-flex col flex-column align-items-center py-5">';
+  body += '<h1 class="my-5">你的得分 Your Score:</h1>';
+  // body += '<span class="badge text-bg-warning px-5 py-3"><h1 class="display-1"><strong>'+score+'</strong></h1></span>';
+  body += '<div id="score-box" style="position: relative; display: inline-block; font-family: sans-serif;"><h1 class="display-1" id="res_score" style="display: inline-block;">'+score+'</h1></div>';
+  if (score<=0) {
+    title = '<h1>哎呀 Oh no...</h1>';
+    playSound('gameover2');
+  }else{
+    if (rem_time > 0) {
+      body += '<div id="bonus"></div>';
+    }
+    body += '  <div class="rank-box mt-5" style="display: none;" id="rank-box">';
+    body += '    <div class="rank-inner">';
+    body += '      <span class="rank-label">Rank</span>';
+    body += '      <span class="rank-number" data-target="42">0</span>';
+    body += '    </div>';
+    body += '  </div>';
+    title = '<h1>恭喜 Congratulations!</h1>';
+    playSound('toad');
+    triggerVictoryConfetti();
+  }
+
+  body += '  <div class="spinner-grow text-warning" role="status" id="load_rank" style="display: block;">';
+  body += '    <span class="visually-hidden">Loading...</span>';
+  body += '  </div>';
+
+
+  body += '</div>';
+
+  var footer = '<div class="d-flex col flex-column align-items-center"><button type="button" class="btn btn-lg btn-warning mx-5 px-5 text-center disabled" id="goToHomeBtn" onclick="return goToHome();"><h4 class="mb-0">OK</h4></button></div>';
+
+  showResultModal(title, body, footer);
+  game_form.rem_time = rem_time;
+  console.log(JSON.stringify(game_form,0,2));
+
+  if (rem_time > 0) {
+    setTimeout(() => {
+      var bonus = rem_time*100;
+      const bonusEl = document.getElementById('bonus');
+      bonusEl.innerHTML = '<span class="badge rounded-pill text-bg-light text-muted my-5"><h4>額外加分 Bonus: +'+bonus+' (+'+rem_time+'s)</h4></span>';
+      setTimeout(() => {
+        addScore(bonus);
+      }, 1000); 
+    }, 3000); 
+  }
+}
+
 function createQuizGameView() {
 
 
@@ -734,12 +831,21 @@ function createQuizGameView() {
     const startBtn = Object.assign(document.createElement('button'), { id: 'startBtn', hidden: true});
     const pauseBtn = Object.assign(document.createElement('button'), { id: 'pauseBtn', hidden: true});
     const resetBtn = Object.assign(document.createElement('button'), { id: 'resetBtn', hidden: true});
+
+    const myAudio = Object.assign(document.createElement('audio'), { id: 'myAudio', src: ''});
+    const playBtn = Object.assign(document.createElement('button'), { id: 'playBtn', hidden: true});
+    playBtn.addEventListener('click', () => {
+      myAudio.play();
+    });
     footer.append(display);
     footer.append(startBtn);
     footer.append(pauseBtn);
     footer.append(resetBtn);
-    timer(1,0);
+    footer.append(myAudio);
+    footer.append(playBtn);
+    timer(game_time.min,game_time.sec);
     startBtn.click();
+    playSound('plant');
 
   }else if (current_q<0) {
     createQuizBoardView();
@@ -781,8 +887,8 @@ function createQuizGameView() {
   html += '<div class="row">';
   html += '<div class="col-7 text-start">';
   html += '<div class="m-3">';
-  html += '<h4>'+quention[0]+'</h4>';
-  html += '<h4>'+(quention[1] ? quention[1] : '')+'</h4>';
+  html += '<h2>'+quention[0]+'</h2>';
+  html += '<h2>'+(quention[1] ? quention[1] : '')+'</h2>';
   html += '</div>';
   html += '</div>';
   html += '<div class="col-5">';
@@ -844,65 +950,150 @@ html += '<button type="button" class="btn btn-info btn-lg rounded-pill text-whit
   content.innerHTML = html;
 }
 
+function renderLeaderboard(data) {
+        const podiumContainer = document.getElementById('podium-container');
+        const listContainer = document.getElementById('leaderboard-list');
+        
+        // Sort highest to lowest
+        const sortedData = [...data].sort((a, b) => b.score - a.score);
+
+        // Split Top 3 from the rest
+        const top3 = sortedData.slice(0, 3);
+        const runnersUp = sortedData.slice(3);
+
+        podiumContainer.innerHTML = '';
+        listContainer.innerHTML = '';
+
+        // Arrange podium order visually on desktop: 2nd (Left), 1st (Center), 3rd (Right)
+        const podiumOrder = [
+            { player: top3[1], rank: 2, orderClass: 'order-2 order-md-1' },
+            { player: top3[0], rank: 1, orderClass: 'order-1 order-md-2' },
+            { player: top3[2], rank: 3, orderClass: 'order-3 order-md-3' }
+        ];
+
+        // Render Top 3 Podium Cards
+        podiumOrder.forEach(item => {
+            if (!item.player) return;
+            const { player, rank, orderClass } = item;
+            const initial = player.name.charAt(0).toUpperCase();
+
+            let badgeHTML = '';
+            let scoreColor = '';
+
+            if (rank === 1) {
+                badgeHTML = `<span class="badge bg-warning text-dark rounded-pill px-3 mb-2 shadow-sm"><i class="bi bi-crown-fill me-1"></i>1ST PLACE</span>`;
+                scoreColor = 'text-warning-emphasis';
+            } else if (rank === 2) {
+                badgeHTML = `<span class="badge bg-secondary rounded-pill px-3 mb-2">2ND PLACE</span>`;
+                scoreColor = 'text-secondary';
+            } else {
+                badgeHTML = `<span class="badge rounded-pill px-3 mb-2 text-white" style="background-color: #d97706;">3RD PLACE</span>`;
+                scoreColor = 'text-dark';
+            }
+
+            const cardHTML = `
+                <div class="col-12 col-md-4 ${orderClass}">
+                    <div class="podium-card podium-${rank} p-3 text-center ${rank === 1 ? 'py-4' : ''}">
+                        ${badgeHTML}
+                        <div class="avatar-${rank} rounded-circle d-flex align-items-center justify-content-center fw-bold mx-auto mb-2">
+                            ${initial}
+                        </div>
+                        <h6 class="fw-bold text-dark text-truncate mb-1" title="${escapeHTML(player.name)}">
+                            ${escapeHTML(player.name)}
+                        </h6>
+                        <div class="score-text fs-5 ${scoreColor}">
+                            ${player.score.toLocaleString()} <small class="fs-6 fw-normal text-muted">pts</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+            podiumContainer.innerHTML += cardHTML;
+        });
+
+        // Render 4th Place & Beyond
+        runnersUp.forEach((player, index) => {
+            const rank = index + 4;
+            const initial = player.name.charAt(0).toUpperCase();
+
+            const rowHTML = `
+                <div class="player-row d-flex align-items-center justify-content-between p-3 rounded-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="fw-bold text-muted text-center" style="width: 28px;">#${rank}</span>
+                        <div class="rounded-circle bg-light border text-secondary fw-bold d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            ${initial}
+                        </div>
+                        <span class="fw-semibold text-dark">${escapeHTML(player.name)}</span>
+                    </div>
+                    <div class="text-end">
+                        <span class="score-text text-primary fs-6">${player.score.toLocaleString()}</span>
+                        <span class="text-muted small ms-1">pts</span>
+                    </div>
+                </div>
+            `;
+            listContainer.innerHTML += rowHTML;
+        });
+}
+
+
+function escapeHTML(str) {
+  return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[tag]));
+}
+
 function createQuizBoardView() {
   var qinfo = getQuizInfo();
 
   initViews();
 
   var html = '';
-
-  html += '<div class="container col_12 text-center px-5 pt-5">';
-  html += '  <div class="row mx-5 mt-5">';
-  html += '    <div class="col-9">';
-  html += '      <div class="row-4 mb-5">';
-  html += '<div class="alert alert-info" role="alert">';
-  html += '  <p class="mt-3"><strong><span class="badge rounded-pill text-bg-info">問答遊戲 Quiz Game</span></strong></p>';
-  html += '  <h1 class="mb-3">聖誕節的真相 The Whole Story of Christmas</h1>';
-  html += '</div>';
-  html += '      </div>';
-  html += '      <div class="row-8 overflow-auto" style="max-height: 500px;">';
-  html += '<ul class="list-group text-start">';
-  html += '  <li class="list-group-item sticky-top top-0 bg-light text-secondary px-4 py-3" aria-current="true"><h1><i class="fa-solid fa-trophy"></i> Ranking<h1></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center" style="color: #FFDF00;"><h2 class="font-monospace"><i class="fa-solid fa-medal"></i><strong>Ann </strong></h2><h2><span class="badge rounded-pill" style="background-color: #FFDF00;">500</span></h2></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center" style="color: #C0C0C0;"><h3 class="font-monospace"><i class="fa-solid fa-medal"></i><strong>Ben</strong></h3><h3><span class="badge rounded-pill" style="background-color: #C0C0C0;">300</span></h3></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center" style="color: #CD7F32;"><h4 class="font-monospace"><i class="fa-solid fa-medal" ></i><strong>Cindy</strong></h4><h4><span class="badge rounded-pill" style="background-color: #CD7F32;">200</span></h4></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">4</span> Daniel</h5><h5><span class="badge rounded-pill text-bg-light">199</span></h5></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">5</span> Eva</h5><h5><span class="badge rounded-pill text-bg-light">180</span></h5></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">6</span> Fred</h5><h5><span class="badge rounded-pill text-bg-light">170</span></h5></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">7</span> George</h5><h5><span class="badge rounded-pill text-bg-light">120</span></h5></li>';
-  html += '  <li class="list-group-item px-5 py-3 d-flex justify-content-between align-items-center"><h5 class="font-monospace"><span class="badge rounded-pill text-bg-light">8</span> Helen</h5><h5><span class="badge rounded-pill text-bg-light">100</span></h5></li>';
-  html += '</ul>';
-  html += '      </div>';
+  html += '<div class="container main-container py-5">';
+  html += '    <div class="text-center mb-4">';
+  html += '        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold mb-3">';
+  html += '            <i class="bi bi-controller me-1"></i> 問答遊戲 QUIZ GAME';
+  html += '        </span>';
+  html += '        <h2 class="fw-bold text-dark">關於聖誕節，你知道多少？</h2>';
+  html += '        <h6 class="fw-bold text-dark">How Much Do You Know About Christmas? </h6>';
   html += '    </div>';
-  html += '    <div class="col-3">';
-  html += '<div class="input-group">';
+  html += '    <div class="row g-3 align-items-end mb-4" id="podium-container">';
+  html += '    </div>';
+  html += '    <div class="list-card p-2">';
+  html += '        <div id="leaderboard-list" class="scrollable-list">';
+  html += '        </div>';
+  html += '    </div>';
+
+  html += '<div class="input-group mt-5">';
   html += '  <input class="form-control align-self-center" type="text" id="input_psid" placeholder="Your ID">';
-  html += '  <button class="btn btn-info" type="button" id="button-addon2" onclick="return createQuizGameView();">GO</button>';
+  html += '  <button class="btn btn-warning" type="button" id="button-addon2" onclick="return createQuizGameView();">GO</button>';
   html += '    </div>';
 
-  html += '<div id="carouselExampleSlidesOnly" class="carousel slide mt-5 mx-5" data-bs-ride="carousel" data-bs-touch="false">';
-  html += '  <div class="carousel-inner rounded-4">';
-  html += '    <div class="carousel-item">';
-  html += '      <img src="img/spring.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
-  html += '    </div>';
-  html += '    <div class="carousel-item active">';
-  html += '      <img src="img/summer.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
-  html += '    </div>';
-  html += '    <div class="carousel-item">';
-  html += '      <img src="img/autumn.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
-  html += '    </div>';
-  html += '    <div class="carousel-item">';
-  html += '      <img src="img/winter.JPG" class="d-block w-100" alt="..." data-bs-interval="500">';
-  html += '    </div>';
-  html += '  </div>';
-  html += '</div>';
-
-  html += '</div>';
-
-  html += '    </div>';
-  html += '  </div>';
   html += '</div>';
   content.innerHTML = html;
+
+  const myAudio = Object.assign(document.createElement('audio'), { id: 'myAudio', src: 'sound/pipeline.m4a'});
+  const playBtn = Object.assign(document.createElement('button'), { id: 'playBtn', hidden: true});
+  playBtn.addEventListener('click', () => {
+    myAudio.play();
+  });
+  footer.append(myAudio);
+  footer.append(playBtn);
+  // playBtn.click();
+
+
+    let gameData = [
+        { "name": "ShadowSlayer", "score": 9850 },
+        { "name": "PixelNinja", "score": 12400 },
+        { "name": "CyberKnight", "score": 15200 },
+        { "name": "陳小明", "score": 15200 },
+        { "name": "StarLord_99", "score": 11150 },
+        { "name": "GlitchHunter", "score": 7300 },
+        { "name": "OmegaWolf", "score": 13890 },
+        { "name": "FrostByte", "score": 6950 },
+        { "name": "SolarFlare", "score": 6400 },
+        { "name": "NightOwl", "score": 5820 },
+        { "name": "TurboRex", "score": 5100 }
+    ];
+    renderLeaderboard(gameData);
 }
 
 function createQuizStartView() {

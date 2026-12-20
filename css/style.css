@@ -2,8 +2,9 @@ html, body {
   background-color: #FCF9F4;
   background-size: '100%';
   background-repeat: 'repeat';
-  height: 100%;
-  width: 100%;
+  position: sticky;
+  height: 100svh;
+  width: 100svw;
   overflow: hidden;
   font-size: 1rem;
   color: #1B1725;
@@ -85,3 +86,221 @@ th {
   opacity: 1;
   animation: fadeIn 1s ease-in-out;
 }
+
+/*quiz game*/
+
+
+        .main-container {
+            max-width: 720px;
+        }
+
+        /* Podium Cards */
+        .podium-card {
+            background: #ffffff;
+            border-radius: 16px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .podium-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* 1st Place - Gold */
+        .podium-1 {
+            border: 2px solid #fbbf24;
+            background: linear-gradient(180deg, #fffbeb 0%, #ffffff 60%);
+            box-shadow: 0 12px 24px -6px rgba(251, 191, 36, 0.35);
+            z-index: 2;
+        }
+        .avatar-1 {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #ffffff;
+            width: 72px;
+            height: 72px;
+            font-size: 1.75rem;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        /* 2nd Place - Silver */
+        .podium-2 {
+            border: 2px solid #cbd5e1;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 60%);
+            box-shadow: 0 10px 20px -6px rgba(148, 163, 184, 0.25);
+        }
+        .avatar-2 {
+            background: linear-gradient(135deg, #64748b, #94a3b8);
+            color: #ffffff;
+            width: 60px;
+            height: 60px;
+            font-size: 1.4rem;
+        }
+
+        /* 3rd Place - Bronze */
+        .podium-3 {
+            border: 2px solid #d97706;
+            background: linear-gradient(180deg, #fff7ed 0%, #ffffff 60%);
+            box-shadow: 0 10px 20px -6px rgba(217, 119, 6, 0.2);
+        }
+        .avatar-3 {
+            background: linear-gradient(135deg, #b45309, #d97706);
+            color: #ffffff;
+            width: 60px;
+            height: 60px;
+            font-size: 1.4rem;
+        }
+
+        /* Standard List Container */
+        .list-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Responsive Scrollable Area for 4th Place & Beyond */
+        .scrollable-list {
+            max-height: 30vh; /* Scales automatically to 40% of screen height */
+            min-height: 180px; /* Prevents the box from becoming too tiny on short screens */
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 4px;
+        }
+
+        /* Clean Custom Scrollbar */
+        .scrollable-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollable-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .scrollable-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .scrollable-list::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .player-row {
+            transition: background-color 0.15s ease, transform 0.15s ease;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .player-row:last-child {
+            border-bottom: none;
+        }
+
+        .player-row:hover {
+            background-color: #f8fafc;
+            transform: scale(1.005);
+        }
+
+        .score-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+        }
+        
+  /* Compact Light Theme Rank Box with Shiny Yellow Accent */
+  .rank-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    background: #fef08a; /* Soft warm yellow base border */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(234, 179, 8, 0.18);
+    /* Pop-in Animation */
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  /* Shiny Yellow Spinning Border */
+  .rank-box::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, transparent, #fde047, #f59e0b, #eab308);
+    animation: rotateBorder 3s linear infinite;
+  }
+
+  /* Crisp White Inner Card */
+  .rank-inner {
+    position: absolute;
+    inset: 3px;
+    background: linear-gradient(145deg, #ffffff, #fefce8);
+    border-radius: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Subtle Glass Shine Sweep across the Card */
+  .rank-inner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.5), transparent);
+    transform: skewX(-25deg);
+    animation: shineSweep 3.5s infinite ease-in-out;
+  }
+
+  .rank-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #a16207; /* Rich bronze-gold for clear readability */
+    margin-bottom: 4px;
+    z-index: 1;
+  }
+
+  .rank-number {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    z-index: 1;
+    /* Metallic Shiny Yellow/Gold Gradient Text */
+    background: linear-gradient(135deg, #eab308 0%, #ca8a04 50%, #facc15 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Keyframes */
+  @keyframes rotateBorder {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes shineSweep {
+    0%, 60% {
+      left: -150%;
+    }
+    100% {
+      left: 150%;
+    }
+  }
+
+  @keyframes popIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }

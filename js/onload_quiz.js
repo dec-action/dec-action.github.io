@@ -1,5 +1,8 @@
 const portraitQuery = window.matchMedia("(orientation: portrait)");
 
+const portraitAlertModal = new bootstrap.Modal(document.getElementById('portraitAlertModal'), {backdrop: 'static', keyboard: false});
+const resultModal = new bootstrap.Modal(document.getElementById('resultModal'), {backdrop: 'static', keyboard: false});
+
 // Check current orientation on load
 function checkOrientation(e) {
   if (e.matches) { // portrait

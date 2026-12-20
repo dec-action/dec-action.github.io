@@ -82,6 +82,22 @@ function timer(min, sec) {
       display.textContent = formatTime(timeRemaining);
       const percentage = (timeRemaining / init_secs) * 100;
       progressBar.style.width = `${percentage}%`;
+
+      if (quiz_on) {
+
+        rem_time = timeRemaining;
+
+        if (rem_time==10) {
+          progressBar.classList.remove('bg-warning');
+          progressBar.classList.add('bg-danger');
+          playSound('timeup');
+        }
+
+        if (rem_time==0) {
+          createEndGameView();
+        }
+
+      }
     }
 
     // Start or Resume the timer
@@ -290,6 +306,18 @@ function getQuizInfo() {
 
 }
 
+function getHelperInfo() {
+  
+  var data = sessionStorage.getItem('helper_booth');
+  if (data == null) {
+    return null;
+  }else{
+    var booth = data;
+    return booth;    
+  }
+
+}
+
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -316,6 +344,8 @@ function initQuizGame() {
     showHint = false;
     score = 0;
     ans_card_reveal = false;
+    rem_time = 0;
+    game_form = {'answers':{}, 'score':0, 'pid':-1, 'rem_time':0};
 
     return true;
   }
@@ -326,16 +356,23 @@ function initQuizGame() {
 
 function nextQuest() {
   current_q++;
-  showHint = false;
-  ans_card_reveal = false;
-  freezeNextBtn = true;
-  freezeGameTools = false;
-  shuffle(ans_sequence);
-  createQuizGameView();
+  if (current_q==num_of_q) {
+    const pauseBtn = document.getElementById('pauseBtn');
+    pauseBtn.click();
+    createEndGameView();
+  }else{
+    showHint = false;
+    ans_card_reveal = false;
+    freezeNextBtn = true;
+    freezeGameTools = false;
+    shuffle(ans_sequence);
+    createQuizGameView();
+  }
 }
 
 function useGameTool(ind) {
   game_tools[ind] = false;
+  playSound('fungus');
   switch (ind) {
     case 0:
       showHint = true;
@@ -357,13 +394,16 @@ function useGameTool(ind) {
 
 function checkAns(choice) {
   current_a = choice;
+  game_form.answers[q_sequence[current_q]] = current_a;
   var qinfo = getQuizInfo();
   var q = qinfo.qbank[q_sequence[current_q]];
   if (current_a == 'choice_1') {
-    score += (10 * q.dif);
+    score += (100 * q.dif);
     freezeNextBtn = false;
+    playSound('coin');
   }else{
-    score -= 10;
+    score -= 100;
+    playSound('gameover1');
     triggerWindyLeaves();
   }
   const score_ele = document.getElementById('score');
@@ -373,6 +413,104 @@ function checkAns(choice) {
   showHint = true;
   freezeGameTools = true;
   createQuizGameView();
+}
+
+function playSound(s) {
+  const myAudio = document.getElementById('myAudio');
+  const playBtn = document.getElementById('playBtn');
+  myAudio.src = 'sound/'+s+'.m4a';
+  playBtn.click();
+}
+
+function goToHome() {
+  current_q=-1;
+  resultModal.hide();
+  createQuizBoardView();
+}
+
+
+function addScore(points) {
+    score += points;
+
+    const scoreEl = document.getElementById('res_score');
+    scoreEl.innerHTML = score;
+
+    // 1. Pop & flash the main score
+  scoreEl.animate([
+    { transform: 'scale(1.4)', color: '#2ecc71' },
+    { transform: 'scale(1)', color: '#000000' } // Change to '#ffffff' if your background is dark
+  ], { duration: 250, easing: 'ease-out' });
+
+    // 2. Spawn & float "+points" text
+    const pop = document.createElement('h1');
+    pop.textContent = `+${points}`;
+    pop.style.cssText = 'position:absolute; left:100%; top:0; margin-left:8px; color:#2ecc71; pointer-events:none;';
+    document.getElementById('score-box').appendChild(pop);
+
+    pop.animate([
+      { opacity: 1, transform: 'translateY(0)' },
+      { opacity: 0, transform: 'translateY(-25px)' }
+    ], { duration: 600, easing: 'ease-out' }).onfinish = () => pop.remove();
+
+
+    const goToHomeBtn = document.getElementById('goToHomeBtn');
+    goToHomeBtn.classList.remove('disabled');
+    const load_rank = document.getElementById('load_rank');
+    load_rank.style.display = 'none';
+    if (score>0) { 
+      const rank_box = document.getElementById('rank-box');
+      rank_box.style.display = 'block';
+      const rankEl = document.querySelector('.rank-number');
+      const target = +rankEl.getAttribute('data-target');
+      const duration = 1000;
+      const stepTime = Math.max(Math.floor(duration / target), 20);
+      playSound('flag');
+      
+      let current = 0;
+      const timer = setInterval(() => {
+        current += Math.ceil(target / (duration / stepTime));
+        if (current >= target) {
+          rankEl.textContent = `#${target}`;
+          clearInterval(timer);
+        } else {
+          rankEl.textContent = `#${current}`;
+        }
+      }, stepTime);
+    }
+
+}
+
+
+
+function getScanData(data) {
+  var hbooth = getHelperInfo();
+  if (hbooth) {
+    const dataStr = window.atob(data);
+    const params = new URLSearchParams(dataStr);
+    const obj = Object.fromEntries(params);
+    switch (obj.act) {
+    case 'collect':
+      if (hbooth == 'gift') {
+        createErrorView('請前往攤位區');
+      }else{
+        var code = window.btoa(obj.c);
+        gasStamp(code);      
+      }
+      break;
+    case 'gift':
+      if (hbooth == 'gift') {
+        var code = window.btoa(obj.c);
+        gasGift(decodeForm(code));
+      }else{
+        createErrorView('請前往禮物區');
+      }
+      break;
+    default:
+      // Code runs if no cases match
+    }
+  }else{
+    createErrorView('沒有負責的攤位');
+  }
 }
 
 function gasComMis(code) {
@@ -460,7 +598,12 @@ function gasCommon(code) {
         sessionStorage.setItem('cinfo', JSON.stringify(res));
         // console.log(JSON.stringify(res,0,2));
         // oauth2SignIn()
-        createHelperBoardView();
+        if (getHelperInfo()) {
+          createHelperBoardView();
+        }else{
+          createInputHelperBooth();
+        }
+        
       }else{
         createErrorView(data.error_msg);
       }
@@ -490,6 +633,73 @@ function gasQuiz(code) {
     }
     off();
   });
+}
+
+async function gasStamp(code) {
+  var content = code;
+  on();
+  var bid = getHelperInfo();
+
+  const payload = {
+    action: 'stamp',
+    pid: content,
+    bid: bid
+  };
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (data !== null) {
+      if (data.status=='0') {
+        createSuccessView();
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
+    off();
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
+}
+
+async function gasGift(code) {
+  var content = code;
+  on();
+  var bid = getHelperInfo();
+
+  const payload = {
+    action: 'gift',
+    pid: content
+  };
+
+  try {
+    const response = await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8' 
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (data !== null) {
+      if (data.status=='0') {
+        createSuccessView();
+      }else{
+        createErrorView(data.error_msg);
+      }
+    }
+    off();
+  } catch (error) {
+    console.error('Failed to read response:', error);
+  }
 }
 
 async function gasLogin(access_token) {

@@ -1,4 +1,6 @@
 // document
+const scanModal = new bootstrap.Modal(document.getElementById('scanModal'), {backdrop: 'static', keyboard: false});
+
 document.addEventListener('DOMContentLoaded', () => {
   // Listen for input blur (when the mobile keyboard closes)
   document.addEventListener('focusout', (e) => {

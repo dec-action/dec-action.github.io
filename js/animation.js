@@ -300,13 +300,13 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.style.opacity = '1';
 
     // 1. Immediate dual corner cannon blast upward toward center
-    fireCannon(0, height/2, -Math.PI * 0.42, -Math.PI * 0.18, 80);
-    fireCannon(width, height/2, -Math.PI * 0.82, -Math.PI * 0.58, 80);
+    fireCannon(0, height/3, -Math.PI * 0.42, -Math.PI * 0.18, 80);
+    fireCannon(width, height/3, -Math.PI * 0.82, -Math.PI * 0.58, 80);
 
     // 2. Second celebratory pop at 0.35s
     setTimeout(() => {
-      fireCannon(width * 0.25, height-50, -Math.PI * 0.55, -Math.PI * 0.35, 50);
-      fireCannon(width * 0.75, height-50, -Math.PI * 0.65, -Math.PI * 0.45, 50);
+      fireCannon(width * 0.3, height/2+50, -Math.PI * 0.55, -Math.PI * 0.35, 50);
+      fireCannon(width * 0.7, height/2+50, -Math.PI * 0.65, -Math.PI * 0.45, 50);
     }, 350);
 
     animate();
