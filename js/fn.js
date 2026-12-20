@@ -769,7 +769,7 @@ async function gasSubmitQuiz(code) {
           const target = +rankEl.getAttribute('data-target');
           const duration = 1000;
           const stepTime = Math.max(Math.floor(duration / target), 20);
-          playSound('flag');
+          // playSound('flag');
           
           let current = 0;
           const timer = setInterval(() => {
